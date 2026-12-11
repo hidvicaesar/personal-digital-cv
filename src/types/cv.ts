@@ -102,6 +102,4 @@ export interface CertificateItem {
   badgeLabel: string;
   imageUrl: string;
   summary: string;
-  competencies: string[];
-  credentialNote: string;
 }

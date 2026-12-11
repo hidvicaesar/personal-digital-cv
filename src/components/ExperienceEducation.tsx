@@ -4,7 +4,7 @@ import { experienceEducationList } from '../data/cvData';
 export function ExperienceEducation() {
   return (
     <section
-      id="education&experience"
+      id="education-experience"
       className="relative z-10 scroll-mt-16 rounded-t-[40px] bg-paper px-5 pb-32 pt-20 text-paper-ink shadow-[0_-24px_60px_rgba(0,0,0,0.45)] sm:px-8 sm:pb-40 sm:pt-28 md:rounded-t-[60px]"
     >
       <div className="mx-auto max-w-7xl">

@@ -132,9 +132,8 @@ export function ContactFooter() {
           </h2>
         </a>
 
-        {/* Clean Centered Intro + Quick Copy Email Strip */}
+        {/* Clean Intro + Quick Copy Email Strip */}
         <div className="relative overflow-hidden py-12 sm:py-16">
-          {/* Subtle Watermark Brand */}
           <div className="relative z-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
             <p className="max-w-xl text-base leading-relaxed text-mist/75 sm:text-lg">
               Terhubung melalui berbagai platform untuk kolaborasi proyek,

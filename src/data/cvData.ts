@@ -14,7 +14,7 @@ import type {
 export const navLinks: NavLinkItem[] = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Education & Experience', href: '#education&experience' },
+  { label: 'Education & Experience', href: '#education-experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Certificates', href: '#certificates' },
@@ -375,12 +375,6 @@ export const certificatesList: CertificateItem[] = [
     imageUrl: '/images/certificates/cert-01.webp',
     summary:
       'Terpilih sebagai Finalis Nasional pada ajang inovasi riset BRINathon IRIFair 2026 melalui proyek HemoGuard-Stunt Screening System.',
-    competencies: [
-      'Inovasi AI & IoT Kesehatan',
-      'Perancangan Prototipe Non-Invasif',
-      'Presentasi & Validasi Riset Nasional',
-    ],
-    credentialNote: 'Penghargaan kompetisi inovasi tingkat nasional — BRINathon IRIFair 2026.',
   },
   {
     id: 'coding-camp-2026',
@@ -393,12 +387,6 @@ export const certificatesList: CertificateItem[] = [
     imageUrl: '/images/certificates/cert-02.webp',
     summary:
       'Program pelatihan intensif pengembangan aplikasi web end-to-end mencakup arsitektur front-end modern, RESTful back-end, dan praktik rekayasa perangkat lunak.',
-    competencies: [
-      'Modern Front-End Architecture',
-      'REST API & Back-End Integration',
-      'Clean Code & Collaborative Git Workflow',
-    ],
-    credentialNote: 'Program beasiswa pengembangan talenta digital DBS Foundation x Dicoding.',
   },
   {
     id: 'dts-network-admin',
@@ -411,12 +399,6 @@ export const certificatesList: CertificateItem[] = [
     imageUrl: '/images/certificates/cert-03.webp',
     summary:
       'Pelatihan kompetensi inti administrasi jaringan meliputi pengalamatan IP, subnetting, routing-switching dasar, dan troubleshooting konektivitas.',
-    competencies: [
-      'IP Addressing & Subnetting',
-      'Switching & Basic Routing',
-      'Network Troubleshooting Fundamentals',
-    ],
-    credentialNote: 'Sertifikasi pelatihan nasional Digital Talent Scholarship.',
   },
   {
     id: 'gcaf-2026',
@@ -429,12 +411,6 @@ export const certificatesList: CertificateItem[] = [
     imageUrl: '/images/certificates/cert-04.webp',
     summary:
       'Berpartisipasi aktif dalam ekosistem pembelajaran hands-on lab Google Cloud mencakup komputasi awan, jaringan cloud, kontainer, dan automasi.',
-    competencies: [
-      'Cloud Infrastructure & VPC Networking',
-      'Container & Serverless Deployment',
-      'Community Facilitation & Cloud Labs',
-    ],
-    credentialNote: 'Google Cloud Skills Boost — Arcade Facilitator Cohort 2026.',
   },
   {
     id: 'cisco-netacad',
@@ -447,12 +423,6 @@ export const certificatesList: CertificateItem[] = [
     imageUrl: '/images/certificates/cert-05.webp',
     summary:
       'Rangkaian pembelajaran dan sertifikasi Cisco Networking Academy yang memvalidasi penguasaan jaringan enterprise, prinsip keamanan siber, dan administrasi Linux.',
-    competencies: [
-      'CCNA Switching, Routing & Wireless',
-      'Introduction to Cybersecurity Defense',
-      'Linux Essentials & Command-Line Ops',
-    ],
-    credentialNote: 'Kurikulum resmi Cisco Networking Academy.',
   },
   {
     id: 'dicoding-python-sql',
@@ -465,11 +435,5 @@ export const certificatesList: CertificateItem[] = [
     imageUrl: '/images/certificates/cert-06.webp',
     summary:
       'Penguasaan dasar pemrograman Python untuk otomasi dan pengolahan data serta perancangan kueri SQL terstruktur untuk manajemen basis data relasional.',
-    competencies: [
-      'Python Scripting & OOP Basics',
-      'Relational Database & SQL Queries',
-      'Data Processing & Automation Logic',
-    ],
-    credentialNote: 'Sertifikasi kelulusan kelas terverifikasi Dicoding Indonesia.',
   },
 ];
