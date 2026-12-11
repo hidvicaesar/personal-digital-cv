@@ -107,8 +107,8 @@ Personal-digital-cv/
 
 ```bash
 # 1. Clone repositori
-git clone https://github.com/hidvicaesar/Personal-digital-cv.git
-cd Personal-digital-cv
+git clone https://github.com/hidvicaesar/personal-digital-cv.git
+cd personal-digital-cv
 
 # 2. Instal dependensi
 npm install

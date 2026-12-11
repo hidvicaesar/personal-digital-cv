@@ -62,7 +62,7 @@ export const aboutData: AboutData = {
   eyebrow: 'Profile Narrative',
   heading: 'ABOUT ME',
   narrative:
-    'Saya adalah mahasiswa Sarjana Terapan (D4) Teknik Telekomunikasi di Politeknik Negeri Semarang yang memadukan fondasi rekayasa jaringan telekomunikasi, optimasi spektrum nirkabel, dan pengembangan perangkat lunak modern. Saya terbiasa menerjemahkan tantangan infrastruktur jaringan menjadi solusi terukur—mulai dari analisis WLAN enterprise, otomasi monitoring NOC berbasis API dan kontainer, hingga integrasi AI & IoT untuk berdampak nyata.',
+    'Saya adalah mahasiswa Sarjana Terapan (D4) Teknik Telekomunikasi di Politeknik Negeri Semarang dengan minat pada rekayasa jaringan telekomunikasi, optimasi spektrum nirkabel, dan pengembangan perangkat lunak modern. Berkarakter sistematis dan adaptif, saya terbiasa mengubah tantangan infrastruktur jaringan menjadi solusi terukur—mulai dari analisis WLAN enterprise, otomasi monitoring NOC, hingga AI & IoT—dengan tujuan karier sebagai Network & Cloud Infrastructure Engineer yang membangun sistem andal dan terotomasi.',
   stats: [
     {
       value: 'D4',
@@ -121,7 +121,7 @@ export const experienceEducationList: ExperienceEduItem[] = [
     period: '2024 – Sekarang',
     location: 'Politeknik Negeri Semarang',
     description:
-      'Berperan aktif dalam kolaborasi tim riset mahasiswa, kepanitiaan kegiatan teknis, dan sesi berbagi pengetahuan seputar jaringan komputer serta pengembangan perangkat lunak (siap disinkronkan dengan detail LinkedIn).',
+      'Berperan aktif dalam kolaborasi tim riset mahasiswa, kepanitiaan kegiatan teknis, dan sesi berbagi pengetahuan seputar jaringan komputer serta pengembangan perangkat lunak di lingkungan kampus.',
     highlights: [
       'Koordinasi teknis tim lintas keahlian untuk pengembangan prototipe kompetisi nasional.',
       'Pendampingan praktik dasar jaringan dan pemrograman bagi rekan mahasiswa.',
