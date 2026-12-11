@@ -158,7 +158,7 @@ export function StickyProjects({ onSelectProject }: StickyProjectsProps) {
   return (
     <section
       id="projects"
-      className="relative z-20 -mt-12 scroll-mt-16 rounded-t-[40px] bg-ink px-5 pb-32 pt-20 text-mist shadow-[0_-24px_70px_rgba(0,0,0,0.7)] sm:px-8 sm:pb-40 sm:pt-28 md:rounded-t-[60px]"
+      className="relative z-20 scroll-mt-16 bg-transparent px-5 pb-24 pt-20 text-mist sm:px-8 sm:pb-32 sm:pt-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header + Filter Pills */}

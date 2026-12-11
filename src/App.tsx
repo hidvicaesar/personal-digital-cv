@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IntroLoader } from './components/IntroLoader';
+import { ScrollBackdrop } from './components/ScrollBackdrop';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
@@ -62,6 +63,9 @@ function App() {
 
   return (
     <div className="relative min-h-screen bg-ink text-mist">
+      {/* Subtle Scroll-Reactive Ember Particle & Nebula Backdrop */}
+      <ScrollBackdrop />
+
       {/* Subtle Film Grain Overlay */}
       <div className="grain" aria-hidden="true" />
 
@@ -95,7 +99,7 @@ function App() {
       <Navbar />
 
       {/* Single-Page Editorial Flow with Sheet-Stacking Transitions */}
-      <main>
+      <main className="relative z-10">
         <Hero isRevealed={hasEntered} />
         <TechMarquee />
         <AboutSection />

@@ -62,7 +62,7 @@ export function TechMarquee() {
   return (
     <section
       aria-label="Technology and Telecom Stack"
-      className="relative bg-ink py-10 sm:py-14"
+      className="relative bg-transparent py-10 sm:py-14"
     >
       <div className="mx-auto mb-6 flex max-w-7xl items-center justify-between px-5 sm:px-8">
         <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ember">

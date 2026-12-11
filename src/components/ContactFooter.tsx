@@ -86,7 +86,7 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="relative z-30 scroll-mt-16 border-t border-mist/10 bg-ink px-5 pb-12 pt-20 text-mist sm:px-8 sm:pt-28"
+      className="relative z-10 scroll-mt-16 border-t border-mist/10 bg-transparent px-5 pb-12 pt-20 text-mist sm:px-8 sm:pt-28"
     >
       {/* Copy Toast Notification */}
       <AnimatePresence>

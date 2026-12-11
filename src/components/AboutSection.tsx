@@ -45,7 +45,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-16 bg-ink px-5 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28"
+      className="relative scroll-mt-16 bg-transparent px-5 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}

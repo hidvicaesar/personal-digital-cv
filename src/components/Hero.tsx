@@ -15,18 +15,8 @@ export function Hero({ isRevealed = true }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-ink px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-transparent px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28"
     >
-      {/* Subtle Ambient Ember Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-[320px] w-[320px] max-w-[90vw] rounded-full bg-ember/10 blur-[130px] sm:h-[420px] sm:w-[420px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-0 h-[260px] w-[260px] max-w-[85vw] rounded-full bg-mist/5 blur-[120px] sm:h-[320px] sm:w-[320px]"
-      />
-
       {/* Center Balanced Kinetic Stage */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-7xl flex-col justify-center py-8 sm:py-12">
         <h1 className="select-none text-[clamp(2rem,8.4vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
