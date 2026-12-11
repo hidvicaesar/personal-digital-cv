@@ -6,17 +6,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  Award,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Sparkles,
-  Wrench,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { projectCategories, projectsList } from '../data/cvData';
 import type { ProjectFilter, ProjectItem } from '../types/cv';
 
@@ -71,8 +61,7 @@ function StickyProjectCard({
                 {project.year}
               </span>
               {project.badge && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-ember/40 bg-ember/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#ff9866]">
-                  <Award className="h-3.5 w-3.5 text-ember" />
+                <span className="inline-flex items-center rounded-full border border-ember/40 bg-ember/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#ff9866]">
                   {project.badge}
                 </span>
               )}
@@ -102,10 +91,9 @@ function StickyProjectCard({
           {/* Right: Quick Architecture Snapshot + Inspect CTA */}
           <div className="flex flex-col justify-between gap-5 rounded-2xl border border-mist/10 bg-ink/85 p-5 lg:col-span-4 lg:p-6">
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-ember">
-                <Layers className="h-3.5 w-3.5" />
-                <span>Key Impact</span>
-              </div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ember">
+                Key Impact
+              </p>
               <p className="text-sm leading-relaxed text-mist/75">
                 {project.impact}
               </p>
@@ -314,8 +302,7 @@ export function ProjectDetailModal({
               </h3>
 
               {project.badge && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-ember/40 bg-ember/15 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#ff9866]">
-                  <Award className="h-4 w-4 text-ember" />
+                <div className="mt-3 inline-flex items-center rounded-full border border-ember/40 bg-ember/15 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#ff9866]">
                   <span>{project.badge}</span>
                 </div>
               )}
@@ -328,30 +315,27 @@ export function ProjectDetailModal({
             {/* Architecture Case Study Grid: Problem, Solution, Impact */}
             <div className="mt-7 space-y-4">
               <div className="rounded-2xl border border-mist/10 bg-ink p-5">
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-400">
-                  <AlertTriangle className="h-4 w-4" />
-                  <span>Problem Statement</span>
-                </div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-400">
+                  Problem Statement
+                </p>
                 <p className="text-sm leading-relaxed text-mist/80 sm:text-base">
                   {project.problem}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-mist/10 bg-ink p-5">
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-ember">
-                  <Wrench className="h-4 w-4" />
-                  <span>Technical Solution</span>
-                </div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-ember">
+                  Technical Solution
+                </p>
                 <p className="text-sm leading-relaxed text-mist/80 sm:text-base">
                   {project.solution}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.06] p-5">
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-400">
-                  <CheckCircle2 className="h-4 w-4" />
-                  <span>Measured Impact</span>
-                </div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-400">
+                  Measured Impact
+                </p>
                 <p className="text-sm leading-relaxed text-paper/90 sm:text-base">
                   {project.impact}
                 </p>
@@ -360,17 +344,15 @@ export function ProjectDetailModal({
 
             {/* Tech Stack */}
             <div className="mt-6 border-t border-mist/10 pt-5">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-mist/55">
-                <Cpu className="h-4 w-4 text-ember" />
-                <span>Tech Stack &amp; Protocols</span>
-              </div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-mist/55">
+                Tech Stack &amp; Protocols
+              </p>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-ember/25 bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper"
+                    className="inline-flex items-center rounded-full border border-ember/25 bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper"
                   >
-                    <Sparkles className="h-3 w-3 text-ember" />
                     {tag}
                   </span>
                 ))}

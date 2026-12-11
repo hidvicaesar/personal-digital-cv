@@ -99,6 +99,7 @@ export interface CertificateItem {
   year: string;
   category: string;
   badgeLabel: string;
+  imageUrl: string;
   summary: string;
   competencies: string[];
   credentialNote: string;

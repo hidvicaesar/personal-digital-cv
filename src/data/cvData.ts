@@ -14,7 +14,7 @@ import type {
 export const navLinks: NavLinkItem[] = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Education & Experience', href: '#education&experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Certificates', href: '#certificates' },
@@ -84,21 +84,6 @@ export const aboutData: AboutData = {
 export const experienceEducationList: ExperienceEduItem[] = [
   {
     number: '01',
-    type: 'Experience',
-    title: 'IT Support Intern (IT Operations Division)',
-    organization: 'PT. Indosat Ooredoo Hutchison',
-    period: 'Feb 2026 – Agu 2026',
-    location: 'Semarang, Indonesia',
-    description:
-      'Mendukung operasional infrastruktur TI harian, pemeliharaan konektivitas jaringan enterprise, serta eskalasi dan dokumentasi insiden teknis bersama tim IT Operations.',
-    highlights: [
-      'Troubleshooting jaringan LAN/WLAN, perangkat kerja, dan layanan operasional internal.',
-      'Pemantauan kesehatan perangkat serta pelaporan insiden secara terstruktur sesuai SLA.',
-      'Kolaborasi lintas divisi dalam dokumentasi aset dan peningkatan efisiensi dukungan TI.',
-    ],
-  },
-  {
-    number: '02',
     type: 'Education',
     title: 'Sarjana Terapan (D4) Teknik Telekomunikasi',
     organization: 'Politeknik Negeri Semarang',
@@ -110,6 +95,21 @@ export const experienceEducationList: ExperienceEduItem[] = [
       'Praktikum intensif konfigurasi Cisco Enterprise, WLAN, routing/switching, dan analisis paket.',
       'Pengembangan proyek terapan lintas disiplin: NOC dashboard, computer vision IoT, dan sistem skrining kesehatan.',
       'Aktif mengikuti riset terapan dan kompetisi inovasi teknologi tingkat nasional.',
+    ],
+  },
+  {
+    number: '02',
+    type: 'Experience',
+    title: 'IT Support Intern (IT Operations Division)',
+    organization: 'PT. Indosat Ooredoo Hutchison',
+    period: 'Feb 2026 – Agu 2026',
+    location: 'Semarang, Indonesia',
+    description:
+      'Mendukung operasional infrastruktur TI harian, pemeliharaan konektivitas jaringan enterprise, serta eskalasi dan dokumentasi insiden teknis bersama tim IT Operations.',
+    highlights: [
+      'Troubleshooting jaringan LAN/WLAN, perangkat kerja, dan layanan operasional internal.',
+      'Pemantauan kesehatan perangkat serta pelaporan insiden secara terstruktur sesuai SLA.',
+      'Kolaborasi lintas divisi dalam dokumentasi aset dan peningkatan efisiensi dukungan TI.',
     ],
   },
   {
@@ -371,6 +371,7 @@ export const certificatesList: CertificateItem[] = [
     year: '2026',
     category: 'National Innovation',
     badgeLabel: 'NATIONAL FINALIST',
+    imageUrl: '/images/certificates/cert-01.webp',
     summary:
       'Terpilih sebagai Finalis Nasional pada ajang inovasi riset BRINathon IRIFair 2026 melalui proyek HemoGuard-Stunt Screening System.',
     competencies: [
@@ -388,6 +389,7 @@ export const certificatesList: CertificateItem[] = [
     year: '2026',
     category: 'Software Engineering',
     badgeLabel: 'FULL-STACK TRACK',
+    imageUrl: '/images/certificates/cert-02.webp',
     summary:
       'Program pelatihan intensif pengembangan aplikasi web end-to-end mencakup arsitektur front-end modern, RESTful back-end, dan praktik rekayasa perangkat lunak.',
     competencies: [
@@ -405,6 +407,7 @@ export const certificatesList: CertificateItem[] = [
     year: '2025',
     category: 'Network Administration',
     badgeLabel: 'DTS CERTIFIED',
+    imageUrl: '/images/certificates/cert-03.webp',
     summary:
       'Pelatihan kompetensi inti administrasi jaringan meliputi pengalamatan IP, subnetting, routing-switching dasar, dan troubleshooting konektivitas.',
     competencies: [
@@ -422,6 +425,7 @@ export const certificatesList: CertificateItem[] = [
     year: '2026',
     category: 'Cloud Infrastructure',
     badgeLabel: 'GOOGLE CLOUD',
+    imageUrl: '/images/certificates/cert-04.webp',
     summary:
       'Berpartisipasi aktif dalam ekosistem pembelajaran hands-on lab Google Cloud mencakup komputasi awan, jaringan cloud, kontainer, dan automasi.',
     competencies: [
@@ -439,6 +443,7 @@ export const certificatesList: CertificateItem[] = [
     year: '2025',
     category: 'Enterprise Networking',
     badgeLabel: 'CISCO NETACAD',
+    imageUrl: '/images/certificates/cert-05.webp',
     summary:
       'Rangkaian pembelajaran dan sertifikasi Cisco Networking Academy yang memvalidasi penguasaan jaringan enterprise, prinsip keamanan siber, dan administrasi Linux.',
     competencies: [
@@ -456,6 +461,7 @@ export const certificatesList: CertificateItem[] = [
     year: '2024',
     category: 'Data & Programming',
     badgeLabel: 'PYTHON & SQL',
+    imageUrl: '/images/certificates/cert-06.webp',
     summary:
       'Penguasaan dasar pemrograman Python untuk otomasi dan pengolahan data serta perancangan kueri SQL terstruktur untuk manajemen basis data relasional.',
     competencies: [

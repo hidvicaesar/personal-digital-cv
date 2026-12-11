@@ -284,11 +284,9 @@ export function ContactFooter() {
         {/* Footer Bottom Bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-mist/10 pt-8 text-xs uppercase tracking-[0.16em] text-mist/45 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-            <span className="font-bold text-paper">{profileData.brandName}°</span>
-            <span>—</span>
-            <span>{profileData.fullName}</span>
+            <span className="font-bold text-paper">Copyright © 2026 by {profileData.brandName}</span>
             <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline">{profileData.location}</span>
+            <span className="hidden sm:inline">Semua hak dilindungi</span>
           </div>
 
           <button

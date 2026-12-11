@@ -1,11 +1,10 @@
 import { motion } from 'motion/react';
-import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { experienceEducationList } from '../data/cvData';
 
 export function ExperienceEducation() {
   return (
     <section
-      id="experience"
+      id="education&experience"
       className="relative z-10 scroll-mt-16 rounded-t-[40px] bg-paper px-5 pb-32 pt-20 text-paper-ink shadow-[0_-24px_60px_rgba(0,0,0,0.45)] sm:px-8 sm:pb-40 sm:pt-28 md:rounded-t-[60px]"
     >
       <div className="mx-auto max-w-7xl">
@@ -16,9 +15,9 @@ export function ExperienceEducation() {
               03 — Track Record
             </p>
             <h2 className="text-[2.5rem] font-black uppercase leading-[0.94] tracking-tight text-paper-ink sm:text-7xl md:text-8xl">
-              Experience <span className="text-ember">&amp;</span>
+              Education <span className="text-ember">&amp;</span>
               <br />
-              Education
+              Experience
             </h2>
           </div>
 
@@ -30,11 +29,7 @@ export function ExperienceEducation() {
 
         {/* Big Numbered Editorial Rows (01 - 03) */}
         <div className="divide-y divide-paper-ink/15 border-b border-paper-ink/15">
-          {experienceEducationList.map((item, idx) => {
-            const isEducation = item.type === 'Education';
-            const TypeIcon = isEducation ? GraduationCap : Briefcase;
-
-            return (
+          {experienceEducationList.map((item, idx) => (
               <motion.article
                 key={item.number}
                 initial={{ opacity: 0, y: 28 }}
@@ -49,8 +44,7 @@ export function ExperienceEducation() {
                     {item.number}
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-paper-ink/15 bg-paper-ink/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-paper-ink transition-colors duration-300 group-hover:border-ember/40 group-hover:bg-ember group-hover:text-white">
-                    <TypeIcon className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center rounded-full border border-paper-ink/15 bg-paper-ink/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-paper-ink transition-colors duration-300 group-hover:border-ember/40 group-hover:bg-ember group-hover:text-white">
                     {item.type}
                   </span>
                 </div>
@@ -88,14 +82,12 @@ export function ExperienceEducation() {
                   <span className="rounded-xl border border-paper-ink/15 bg-white/55 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-paper-ink">
                     {item.period}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper-ink/55">
-                    <MapPin className="h-3.5 w-3.5 text-ember" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-paper-ink/55">
                     {item.location}
                   </span>
                 </div>
               </motion.article>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>

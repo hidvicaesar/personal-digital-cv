@@ -1,16 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Cpu, Radio, Server, Sparkles, Users } from 'lucide-react';
 import { skillCategories, skillsList } from '../data/cvData';
-import type { SkillCategory, SkillFilter, SkillLevel } from '../types/cv';
-
-const categoryIcons: Record<SkillCategory, typeof Radio> = {
-  'Telecom & RF': Radio,
-  'Network Ops': Server,
-  'Software & Web': Cpu,
-  'AI & IoT': Sparkles,
-  'Soft Skills': Users,
-};
+import type { SkillFilter, SkillLevel } from '../types/cv';
 
 function levelToBars(level: SkillLevel): number {
   if (level === 'Advanced') return 3;
@@ -106,7 +97,6 @@ export function SkillsMatrix() {
             className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredSkills.map((skill, idx) => {
-              const Icon = categoryIcons[skill.category];
               const bars = levelToBars(skill.level);
 
               return (
@@ -125,8 +115,7 @@ export function SkillsMatrix() {
                   <div>
                     {/* Top Row: Category + Signal Level */}
                     <div className="mb-5 flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-ink/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-paper-ink/80">
-                        <Icon className="h-3.5 w-3.5 text-ember" />
+                      <span className="inline-flex items-center rounded-full bg-paper-ink/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-paper-ink/80">
                         {skill.category}
                       </span>
 

@@ -3,16 +3,100 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowUpRight,
   Award,
-  BadgeCheck,
-  Calendar,
-  CheckCircle2,
+  Maximize2,
   Pause,
   Play,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { certificatesList } from '../data/cvData';
 import type { CertificateItem } from '../types/cv';
+
+function CertificatePreviewFrame({
+  cert,
+  onClick,
+}: {
+  cert: CertificateItem;
+  onClick?: () => void;
+}) {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <div
+      onClick={onClick}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+      className={`group/frame relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-mist/15 bg-[#09090b] ${
+        onClick ? 'cursor-pointer' : ''
+      }`}
+    >
+      {/* Graceful Emblem Fallback while image is loading or not uploaded yet */}
+      {(!imageLoaded || imageFailed) && (
+        <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#19191d] via-ink to-[#1c100b] p-6 text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-20"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(255,90,31,0.35) 1px, transparent 1px)',
+              backgroundSize: '18px 18px',
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute left-3 top-3 h-3 w-3 border-l-2 border-t-2 border-ember/70"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 h-3 w-3 border-b-2 border-r-2 border-ember/70"
+          />
+          <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ff8a4c] via-ember to-ember-deep text-white shadow-[0_10px_28px_rgba(255,90,31,0.35)]">
+            <Award className="h-7 w-7" />
+          </span>
+          <p className="relative mt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-ember">
+            {cert.badgeLabel}
+          </p>
+          <p className="relative mt-1 text-xs font-medium text-mist/55">
+            {cert.category}
+          </p>
+        </div>
+      )}
+
+      {/* Real Certificate Image */}
+      {!imageFailed && (
+        <img
+          src={cert.imageUrl}
+          alt={`Sertifikat ${cert.title}`}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setImageLoaded(true)}
+          onError={() => setImageFailed(true)}
+          className={`absolute inset-0 h-full w-full object-contain p-1.5 transition-all duration-500 ${
+            onClick ? 'group-hover/frame:scale-[1.03]' : ''
+          } ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
+
+      {/* Subtle hover zoom cue */}
+      {onClick && (
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-mist/15 bg-ink/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-paper opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/frame:opacity-100">
+          <Maximize2 className="h-3 w-3 text-ember" />
+          <span>Preview</span>
+        </span>
+      )}
+    </div>
+  );
+}
 
 interface CertificatesArchiveProps {
   onSelectCertificate: (cert: CertificateItem) => void;
@@ -85,93 +169,51 @@ export function CertificatesArchive({
           }}
           className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10"
         >
-          {/* Left Column (~38%): Visual Badge Card Preview + 01 / 06 Counter */}
+          {/* Left Column (~40%): Clean Image-First Preview Card */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[28px] border border-mist/15 bg-gradient-to-br from-[#19191d] via-ink-soft to-[#120d0b] p-5 shadow-[0_24px_65px_rgba(0,0,0,0.65)] sm:rounded-[32px] sm:p-8">
-              {/* Decorative Grid */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(rgba(255,90,31,0.35) 1px, transparent 1px)',
-                  backgroundSize: '20px 20px',
-                }}
-              />
-
-              {/* Top Counter & Status */}
-              <div className="relative z-10 mb-8 flex items-center justify-between">
+            <div className="relative overflow-hidden rounded-[28px] border border-mist/15 bg-ink-soft p-5 shadow-[0_24px_65px_rgba(0,0,0,0.65)] sm:rounded-[32px] sm:p-6">
+              {/* Top Row: Counter + Year */}
+              <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-baseline gap-1.5 font-black tracking-tight">
-                  <span className="text-3xl text-ember">{activeCert.number}</span>
+                  <span className="text-2xl text-ember sm:text-3xl">
+                    {activeCert.number}
+                  </span>
                   <span className="text-sm text-mist/40">/ {paddedTotal}</span>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-ember/35 bg-ember/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff9866]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-ember" />
-                  Verified
+                <span className="rounded-full border border-mist/15 bg-ink px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-paper">
+                  {activeCert.year}
                 </span>
               </div>
 
-              {/* Blur-to-Sharp Animated Preview Body */}
-              <div className="relative z-10 min-h-[250px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeCert.id}
-                    initial={{ opacity: 0, filter: 'blur(10px)', y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
-                    exit={{ opacity: 0, filter: 'blur(8px)', y: -8, scale: 1.01 }}
-                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-5"
-                  >
-                    {/* Stylized Emblem Plate */}
-                    <div className="flex items-center justify-between rounded-2xl border border-mist/10 bg-ink/80 p-4">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff8a4c] via-ember to-ember-deep text-white shadow-[0_8px_24px_rgba(255,90,31,0.35)]">
-                          <Award className="h-6 w-6" />
-                        </span>
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ember">
-                            {activeCert.badgeLabel}
-                          </p>
-                          <p className="text-xs font-semibold text-mist/70">
-                            {activeCert.category}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="rounded-lg border border-mist/15 px-2.5 py-1 text-xs font-bold text-paper">
-                        {activeCert.year}
-                      </span>
-                    </div>
+              {/* Blur-to-Sharp Certificate Image + Minimal Caption */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCert.id}
+                  initial={{ opacity: 0, filter: 'blur(8px)', scale: 0.98 }}
+                  animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+                  exit={{ opacity: 0, filter: 'blur(6px)', scale: 1.01 }}
+                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-4"
+                >
+                  <CertificatePreviewFrame
+                    cert={activeCert}
+                    onClick={() => onSelectCertificate(activeCert)}
+                  />
 
-                    <div>
-                      <h3 className="text-2xl font-black uppercase leading-tight tracking-tight text-paper">
-                        {activeCert.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm font-semibold text-ember">
-                        {activeCert.issuer}
-                      </p>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-mist/75">
-                      {activeCert.summary}
+                  <div className="space-y-1 px-0.5">
+                    <h3 className="line-clamp-2 text-lg font-extrabold uppercase leading-snug tracking-tight text-paper sm:text-xl">
+                      {activeCert.title}
+                    </h3>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ember">
+                      {activeCert.issuer}
                     </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {activeCert.competencies.map((comp) => (
-                        <span
-                          key={comp}
-                          className="rounded-md border border-mist/10 bg-ink px-2.5 py-1 text-[11px] font-medium text-mist/80"
-                        >
-                          {comp}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Progress Indicator + Inspect Button */}
-              <div className="relative z-10 mt-8 space-y-4 border-t border-mist/10 pt-5">
+              {/* Progress Line + Compact Action */}
+              <div className="mt-5 space-y-3.5 border-t border-mist/10 pt-4">
                 <div className="h-1 w-full overflow-hidden rounded-full bg-mist/10">
                   <motion.div
                     key={`${activeCert.id}-${isPaused ? 'paused' : 'play'}`}
@@ -189,16 +231,16 @@ export function CertificatesArchive({
                 <button
                   type="button"
                   onClick={() => onSelectCertificate(activeCert)}
-                  className="group inline-flex w-full items-center justify-between rounded-full border border-mist/15 bg-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-paper transition-colors hover:border-ember hover:bg-ember hover:text-white"
+                  className="group inline-flex w-full items-center justify-between rounded-full border border-mist/15 bg-ink px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-paper transition-colors hover:border-ember hover:bg-ember hover:text-white"
                 >
-                  <span>Inspect Credential Details</span>
+                  <span>View Details</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Right Column (~62%): Interactive Archive List */}
+          {/* Right Column (~60%): Interactive Archive List */}
           <div className="divide-y divide-mist/10 border-y border-mist/10 lg:col-span-7">
             {certificatesList.map((cert, index) => {
               const isActive = index === activeIndex;
@@ -321,14 +363,13 @@ export function CertificateDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Close certificate details"
-              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-mist/15 bg-ink text-mist/75 transition-colors hover:border-ember hover:text-white"
+              className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-mist/15 bg-ink text-mist/75 transition-colors hover:border-ember hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
 
             <div className="pr-12">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-ember/35 bg-ember/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#ff9866]">
-                <BadgeCheck className="h-4 w-4 text-ember" />
+              <div className="mb-3 inline-flex items-center rounded-full border border-ember/35 bg-ember/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#ff9866]">
                 <span>
                   {certificate.number} · {certificate.badgeLabel}
                 </span>
@@ -341,18 +382,23 @@ export function CertificateDetailModal({
                 {certificate.title}
               </h3>
 
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-mist/70">
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-mist/70">
                 <span className="font-semibold text-ember">
                   {certificate.issuer}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-mist/55">
-                  <Calendar className="h-3.5 w-3.5 text-ember" />
+                <span className="text-mist/25">•</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-mist/60">
                   {certificate.year}
                 </span>
                 <span className="rounded-full border border-mist/15 bg-ink px-3 py-0.5 text-[11px] uppercase tracking-[0.14em] text-mist/75">
                   {certificate.category}
                 </span>
               </div>
+            </div>
+
+            {/* Full Certificate Visual in Modal */}
+            <div className="mt-6">
+              <CertificatePreviewFrame key={certificate.id} cert={certificate} />
             </div>
 
             <p className="mt-6 rounded-2xl border border-mist/10 bg-ink p-5 text-sm leading-relaxed text-mist/80 sm:text-base">
@@ -367,9 +413,9 @@ export function CertificateDetailModal({
                 {certificate.competencies.map((comp) => (
                   <li
                     key={comp}
-                    className="flex items-start gap-3 rounded-xl border border-mist/10 bg-ink/70 px-4 py-3 text-sm font-medium text-paper"
+                    className="flex items-center gap-3 rounded-xl border border-mist/10 bg-ink/70 px-4 py-3 text-sm font-medium text-paper"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
                     <span>{comp}</span>
                   </li>
                 ))}

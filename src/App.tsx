@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { IntroLoader } from './components/IntroLoader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -18,15 +18,42 @@ import {
 import { ContactFooter } from './components/ContactFooter';
 import type { CertificateItem, ProjectItem } from './types/cv';
 
+const INTRO_SESSION_KEY = 'hidvi_intro_seen';
+
+function shouldSkipIntro(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hasSectionHash = window.location.hash.length > 1;
+  let alreadySeen = false;
+  try {
+    alreadySeen = window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
+  } catch {
+    alreadySeen = false;
+  }
+  return hasSectionHash || alreadySeen;
+}
+
 function App() {
-  const [hasEntered, setHasEntered] = useState(false);
+  const [initialSkip] = useState<boolean>(shouldSkipIntro);
+  const [hasEntered, setHasEntered] = useState<boolean>(initialSkip);
+  const [showReloadVeil, setShowReloadVeil] = useState<boolean>(initialSkip);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
   const [selectedCertificate, setSelectedCertificate] =
     useState<CertificateItem | null>(null);
 
-  const handleStart = useCallback(() => setHasEntered(true), []);
+  const handleStart = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', '#home');
+    }
+    setHasEntered(true);
+  }, []);
+
   const handleCloseProject = useCallback(() => setSelectedProject(null), []);
   const handleCloseCertificate = useCallback(
     () => setSelectedCertificate(null),
@@ -38,10 +65,31 @@ function App() {
       {/* Subtle Film Grain Overlay */}
       <div className="grain" aria-hidden="true" />
 
-      {/* Opening Loading + START Gate */}
+      {/* Opening Loading + START Gate (only on initial root entry) */}
       <AnimatePresence>
         {!hasEntered && <IntroLoader onStart={handleStart} />}
       </AnimatePresence>
+
+      {/* Lightweight non-blocking reveal animation when reloading on #home / #skills / etc. */}
+      {showReloadVeil && (
+        <>
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0.9 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            onAnimationComplete={() => setShowReloadVeil(false)}
+            className="pointer-events-none fixed inset-0 z-[55] bg-ink"
+          />
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleX: 0, opacity: 1 }}
+            animate={{ scaleX: 1, opacity: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none fixed inset-x-0 top-0 z-[56] h-[2px] origin-left bg-gradient-to-r from-[#ff8a4c] via-ember to-ember-deep"
+          />
+        </>
+      )}
 
       {/* Fixed Kinetic Header */}
       <Navbar />
