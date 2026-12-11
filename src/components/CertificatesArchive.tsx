@@ -404,27 +404,6 @@ export function CertificateDetailModal({
             <p className="mt-6 rounded-2xl border border-mist/10 bg-ink p-5 text-sm leading-relaxed text-mist/80 sm:text-base">
               {certificate.summary}
             </p>
-
-            <div className="mt-6">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-ember">
-                Validated Competencies
-              </p>
-              <ul className="space-y-2.5">
-                {certificate.competencies.map((comp) => (
-                  <li
-                    key={comp}
-                    className="flex items-center gap-3 rounded-xl border border-mist/10 bg-ink/70 px-4 py-3 text-sm font-medium text-paper"
-                  >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
-                    <span>{comp}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between gap-4 border-t border-mist/10 pt-5 text-xs text-mist/55">
-              <span>{certificate.credentialNote}</span>
-            </div>
           </motion.div>
         </motion.div>
       )}

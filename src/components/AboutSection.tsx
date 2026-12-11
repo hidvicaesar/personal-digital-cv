@@ -12,7 +12,7 @@ function RevealChar({ char, progress, range }: RevealCharProps) {
   const opacity = useTransform(progress, range, [0.15, 1]);
 
   return (
-    <motion.span style={{ opacity }} className="inline-block will-change-[opacity]">
+    <motion.span style={{ opacity }} className="inline-block">
       {char}
     </motion.span>
   );

@@ -13,6 +13,7 @@ export interface ProfileData {
   headlineSub: string;
   avatarUrl: string;
   email: string;
+  instagramUrl: string;
   linkedinUrl: string;
   githubUrl: string;
 }

@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowUp,
@@ -6,17 +6,14 @@ import {
   Check,
   Copy,
   Github,
+  Instagram,
   Linkedin,
   Mail,
-  Send,
 } from 'lucide-react';
 import { profileData } from '../data/cvData';
 
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
-  const [senderName, setSenderName] = useState('');
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -50,26 +47,41 @@ export function ContactFooter() {
     }, 2600);
   };
 
-  const handleMailtoSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const mailSubject =
-      subject.trim() || `Kolaborasi / Kontak dari ${senderName.trim() || 'Pengunjung Digital CV'}`;
-    const mailBody = [
-      senderName.trim() ? `Halo ${profileData.brandName}, saya ${senderName.trim()}.` : `Halo ${profileData.brandName},`,
-      '',
-      message.trim() || 'Saya tertarik untuk berdiskusi lebih lanjut mengenai proyek atau peluang kolaborasi.',
-    ].join('\n');
-
-    const mailtoHref = `mailto:${profileData.email}?subject=${encodeURIComponent(
-      mailSubject
-    )}&body=${encodeURIComponent(mailBody)}`;
-    window.location.href = mailtoHref;
-  };
-
   const scrollToTop = () => {
     window.history.replaceState(null, '', '#home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const contactChannels = [
+    {
+      label: 'Email',
+      href: `mailto:${profileData.email}`,
+      description: 'Terbuka untuk diskusi proyek, kolaborasi, atau peluang kerja.',
+      icon: Mail,
+      external: false,
+    },
+    {
+      label: 'Instagram',
+      href: profileData.instagramUrl,
+      description: 'Aktivitas harian, dokumentasi kegiatan, dan update personal.',
+      icon: Instagram,
+      external: true,
+    },
+    {
+      label: 'LinkedIn',
+      href: profileData.linkedinUrl,
+      description: 'Pelajari lebih lanjut profil profesional, pengalaman, dan karier saya.',
+      icon: Linkedin,
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      href: profileData.githubUrl,
+      description: 'Lihat repositori proyek publik, kode sumber, dan eksperimen teknis.',
+      icon: Github,
+      external: true,
+    },
+  ];
 
   return (
     <footer
@@ -120,171 +132,81 @@ export function ContactFooter() {
           </h2>
         </a>
 
-        {/* Action Row + Quick Mailto Form */}
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Left: Direct Email Copy + Safe External Profiles */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-6">
-            <div className="space-y-4">
-              <p className="max-w-md text-base leading-relaxed text-mist/70">
-                Terbuka untuk diskusi proyek rekayasa jaringan, otomasi NOC,
-                pengembangan web modern, maupun peluang kolaborasi riset.
-              </p>
+        {/* Clean Centered Intro + Quick Copy Email Strip */}
+        <div className="relative overflow-hidden py-12 sm:py-16">
+          {/* Subtle Watermark Brand */}
+          <div className="relative z-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+            <p className="max-w-xl text-base leading-relaxed text-mist/75 sm:text-lg">
+              Terhubung melalui berbagai platform untuk kolaborasi proyek,
+              diskusi teknis, pertanyaan, atau sekadar menyapa.
+            </p>
 
-              {/* Email Copy Box */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-mist/15 bg-ink-soft px-4 py-3 text-sm font-semibold text-paper sm:px-5">
-                  <Mail className="h-4 w-4 shrink-0 text-ember" />
-                  <span className="break-all sm:break-normal">{profileData.email}</span>
-                </div>
+            {/* Compact Copy Email Action */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-mist/15 bg-ink-soft px-4 py-2.5 text-sm font-medium text-paper">
+                <Mail className="h-4 w-4 shrink-0 text-ember" />
+                <span className="break-all sm:break-normal">
+                  {profileData.email}
+                </span>
+              </span>
 
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff8a4c] via-ember to-ember-deep px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(255,90,31,0.28)] transition-all hover:brightness-110"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4" />
-                      <span>Email Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* External Professional Links */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <a
-                href={profileData.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-mist/15 bg-ink-soft p-5 transition-colors hover:border-ember/50 hover:bg-[#19191d]"
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff8a4c] via-ember to-ember-deep px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(255,90,31,0.28)] transition-all hover:brightness-110"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-ember">
-                    <Linkedin className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold uppercase tracking-wider text-paper">
-                      LinkedIn
-                    </p>
-                    <p className="text-xs text-mist/50">/in/hidvicaesar</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-mist/45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ember" />
-              </a>
-
-              <a
-                href={profileData.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-mist/15 bg-ink-soft p-5 transition-colors hover:border-ember/50 hover:bg-[#19191d]"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-ember">
-                    <Github className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold uppercase tracking-wider text-paper">
-                      GitHub
-                    </p>
-                    <p className="text-xs text-mist/50">@hidvicaesar</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-mist/45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ember" />
-              </a>
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Right: Zero-Backend Quick Mailto Form */}
-          <form
-            onSubmit={handleMailtoSubmit}
-            className="rounded-3xl border border-mist/15 bg-ink-soft p-6 sm:p-8 lg:col-span-6"
-          >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-ember">
-                Quick Message (Mailto)
-              </p>
-              <span className="text-[11px] uppercase tracking-[0.14em] text-mist/45">
-                Zero-Backend Direct Client
-              </span>
-            </div>
-
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-mist/65"
-                  >
-                    Nama Anda
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    value={senderName}
-                    onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="Nama / Instansi"
-                    className="w-full rounded-xl border border-mist/15 bg-ink px-4 py-3 text-sm text-paper placeholder:text-mist/35 focus:border-ember focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-mist/65"
-                  >
-                    Subjek
-                  </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Kolaborasi / Peluang"
-                    className="w-full rounded-xl border border-mist/15 bg-ink px-4 py-3 text-sm text-paper placeholder:text-mist/35 focus:border-ember focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-mist/65"
+          {/* 4-Column Minimal Platform Links (Email, Instagram, LinkedIn, GitHub) */}
+          <div className="relative z-10 mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {contactChannels.map((channel) => {
+              const Icon = channel.icon;
+              return (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={channel.external ? '_blank' : undefined}
+                  rel={channel.external ? 'noopener noreferrer' : undefined}
+                  className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-all duration-200 hover:border-mist/15 hover:bg-ink-soft/80"
                 >
-                  Pesan Singkat
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={3}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tulis pesan singkat Anda untuk membuka aplikasi email..."
-                  className="w-full resize-none rounded-xl border border-mist/15 bg-ink px-4 py-3 text-sm text-paper placeholder:text-mist/35 focus:border-ember focus:outline-none"
-                />
-              </div>
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-mist/10 bg-ink-soft text-paper transition-colors duration-200 group-hover:border-ember/40 group-hover:text-ember">
+                    <Icon className="h-5 w-5" />
+                  </span>
 
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-mist/15 bg-paper px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-paper-ink transition-all hover:border-ember hover:bg-ember hover:text-white"
-              >
-                <Send className="h-4 w-4" />
-                <span>Open in Email Client</span>
-              </button>
-            </div>
-          </form>
+                  <div className="min-w-0 space-y-1">
+                    <div className="inline-flex items-center gap-1 text-base font-bold tracking-wide text-ember transition-colors group-hover:text-[#ff8a4c]">
+                      <span>{channel.label}</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                    <p className="text-xs leading-relaxed text-mist/60 sm:text-sm">
+                      {channel.description}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         {/* Footer Bottom Bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-mist/10 pt-8 text-xs uppercase tracking-[0.16em] text-mist/45 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-mist/10 pt-8 text-xs uppercase tracking-[0.16em] text-mist/45 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-            <span className="font-bold text-paper">Copyright © 2026 by {profileData.brandName}</span>
+            <span className="font-bold text-paper">
+              Copyright © 2026 by {profileData.brandName}
+            </span>
             <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">Semua hak dilindungi</span>
           </div>

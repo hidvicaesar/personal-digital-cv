@@ -15,7 +15,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-ink px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-ink px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28"
     >
       {/* Subtle Ambient Ember Glow */}
       <div
@@ -29,7 +29,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
 
       {/* Center Balanced Kinetic Stage */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-7xl flex-col justify-center py-8 sm:py-12">
-        <h1 className="select-none text-[clamp(2.5rem,9.5vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
+        <h1 className="select-none text-[clamp(2rem,8.4vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
           {/* Line 1: Masked slide-up reveal for "Hi, i'm" */}
           <span className="block overflow-hidden pb-1">
             <motion.span
@@ -52,7 +52,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           <span className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <span
               aria-label={profileData.brandName}
-              className="inline-flex flex-wrap pr-2 sm:pr-4"
+              className="inline-flex whitespace-nowrap pr-2 sm:pr-4"
             >
               {brandChars.map((char, idx) => (
                 <motion.span
@@ -163,6 +163,10 @@ export function Hero({ isRevealed = true }: HeroProps) {
                 <img
                   src={profileData.avatarUrl}
                   alt={`Foto profil ${profileData.fullName}`}
+                  width={112}
+                  height={112}
+                  loading="eager"
+                  decoding="async"
                   onLoad={() => setImageLoaded(true)}
                   onError={() => setImageFailed(true)}
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'
@@ -176,9 +180,6 @@ export function Hero({ isRevealed = true }: HeroProps) {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-base font-bold tracking-wide text-paper sm:text-lg">
                   {profileData.fullName}
-                </span>
-                <span className="rounded-md bg-mist/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-mist/80">
-                  D4 Telecom
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-mist/75 sm:text-base">
@@ -213,7 +214,6 @@ export function Hero({ isRevealed = true }: HeroProps) {
       {/* Bottom subtle telemetry line */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-mist/10 pt-4 text-[11px] uppercase tracking-[0.2em] text-mist/45">
         <span>Politeknik Negeri Semarang · {profileData.location}</span>
-        <span className="hidden md:inline">Networking · Wireless RF · NOC · AIoT · Web</span>
         <span>01 — Home</span>
       </div>
     </section>

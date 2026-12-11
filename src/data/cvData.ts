@@ -32,6 +32,7 @@ export const profileData: ProfileData = {
     'Mahasiswa D4 Teknik Telekomunikasi yang membangun sistem jaringan nirkabel, otomasi NOC, dan antarmuka web modern.',
   avatarUrl: '/images/profile.webp',
   email: 'hidvicaesar1847@gmail.com',
+  instagramUrl: 'https://www.instagram.com/hidvicaesar/',
   linkedinUrl: 'https://www.linkedin.com/in/hidvicaesar',
   githubUrl: 'https://github.com/hidvicaesar',
 };

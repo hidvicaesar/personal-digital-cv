@@ -156,7 +156,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[39] flex flex-col justify-between bg-ink/95 px-6 pb-10 pt-24 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-[39] flex flex-col justify-between overflow-y-auto bg-ink/95 px-6 pb-8 pt-24 backdrop-blur-2xl md:hidden"
           >
             <nav
               className="flex flex-col divide-y divide-mist/10"
@@ -170,7 +170,7 @@ export function Navbar() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * idx, duration: 0.25 }}
-                  className="group flex items-center justify-between py-4 text-3xl font-extrabold uppercase tracking-tight text-paper transition-colors hover:text-ember"
+                  className="group flex items-center justify-between py-3.5 text-2xl font-extrabold uppercase tracking-tight text-paper transition-colors hover:text-ember sm:py-4 sm:text-3xl"
                 >
                   <span className="flex items-baseline gap-3">
                     <span className="text-xs font-semibold tracking-widest text-ember">

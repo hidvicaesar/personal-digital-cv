@@ -29,7 +29,7 @@ function StickyProjectCard({
   const start = index * step;
   const targetScale = Math.max(0.88, 1 - (total - 1 - index) * 0.032);
   const scale = useTransform(progress, [start, 1], [1, targetScale]);
-  const stickyTop = 84 + Math.min(index, 5) * 20;
+  const stickyTop = 76 + Math.min(index, 5) * 14;
 
   return (
     <div

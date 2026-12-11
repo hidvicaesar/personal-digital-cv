@@ -78,7 +78,6 @@ function App() {
             initial={{ opacity: 0.9 }}
             animate={{ opacity: 0 }}
             transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            onAnimationComplete={() => setShowReloadVeil(false)}
             className="pointer-events-none fixed inset-0 z-[55] bg-ink"
           />
           <motion.div
@@ -86,6 +85,7 @@ function App() {
             initial={{ scaleX: 0, opacity: 1 }}
             animate={{ scaleX: 1, opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            onAnimationComplete={() => setShowReloadVeil(false)}
             className="pointer-events-none fixed inset-x-0 top-0 z-[56] h-[2px] origin-left bg-gradient-to-r from-[#ff8a4c] via-ember to-ember-deep"
           />
         </>
