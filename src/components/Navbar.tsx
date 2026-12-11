@@ -73,11 +73,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'border-b border-mist/10 bg-ink/80 backdrop-blur-xl py-3'
-            : 'border-b border-transparent bg-ink/40 backdrop-blur-md py-4'
-        }`}
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${scrolled
+          ? 'border-b border-mist/10 bg-ink/80 backdrop-blur-xl py-3'
+          : 'border-b border-transparent bg-ink/40 backdrop-blur-md py-4'
+          }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Left: Brand Logo */}
@@ -105,17 +104,15 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`group relative py-1 text-sm font-medium uppercase tracking-[0.12em] transition-colors ${
-                    isActive ? 'text-white' : 'text-mist/75 hover:text-white'
-                  }`}
+                  className={`group relative py-1 text-sm font-medium uppercase tracking-[0.12em] transition-colors ${isActive ? 'text-white' : 'text-mist/75 hover:text-white'
+                    }`}
                 >
                   {link.label}
                   <span
-                    className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left bg-ember transition-transform duration-300 ${
-                      isActive
-                        ? 'scale-x-100'
-                        : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
+                    className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left bg-ember transition-transform duration-300 ${isActive
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
                   />
                 </a>
               );
@@ -184,8 +181,6 @@ export function Navbar() {
             </nav>
 
             <div className="flex items-center justify-between border-t border-mist/10 pt-5 text-xs uppercase tracking-[0.16em] text-mist/55">
-              <span>{profileData.location}</span>
-              <span>{profileData.edition}</span>
             </div>
           </motion.div>
         )}
