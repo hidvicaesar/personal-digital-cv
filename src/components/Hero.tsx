@@ -162,8 +162,8 @@ export function Hero({ isRevealed = true }: HeroProps) {
               interactive
               intro={isRevealed}
               badgeHandle="@hidvicaesar"
-              badgeName="Hidvicaesar A. H."
-              badgeRole="D4 TELECOM · POLINES"
+              badgeName="Hidvicaesar A. Hafidz"
+              badgeRole=""
               className="h-full"
             />
           </div>

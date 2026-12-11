@@ -59,8 +59,8 @@ export default function Lanyard({
   interactive = true,
   intro = true,
   badgeHandle = '@hidvicaesar',
-  badgeName = 'Hidvicaesar A. H.',
-  badgeRole = 'D4 TELECOM · POLINES',
+  badgeName = 'Hidvicaesar Ayangfaana Hafidz',
+  badgeRole = '',
   className = '',
 }: LanyardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -513,9 +513,8 @@ export default function Lanyard({
         role="button"
         tabIndex={0}
         aria-label={`Interactive ID card ${badgeName} — drag to swing or click to flip`}
-        className={`absolute left-0 top-0 z-20 origin-top ${
-          interactive ? 'cursor-grab active:cursor-grabbing' : ''
-        } touch-none will-change-transform`}
+        className={`absolute left-0 top-0 z-20 origin-top ${interactive ? 'cursor-grab active:cursor-grabbing' : ''
+          } touch-none will-change-transform`}
         style={{
           width: `${cardW}px`,
           height: `${cardH}px`,
@@ -555,9 +554,8 @@ export default function Lanyard({
                 loading="eager"
                 decoding="async"
                 onError={() => setFrontFailed(true)}
-                className={`h-full w-full ${
-                  imageFit === 'contain' ? 'object-contain' : 'object-cover'
-                } object-top`}
+                className={`h-full w-full ${imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                  } object-top`}
               />
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1b1a1d] via-ink to-[#21130d]">
@@ -614,9 +612,8 @@ export default function Lanyard({
               alt="ID Card Back"
               draggable={false}
               onError={() => setBackFailed(true)}
-              className={`h-full w-full ${
-                imageFit === 'contain' ? 'object-contain' : 'object-cover'
-              }`}
+              className={`h-full w-full ${imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                }`}
             />
           ) : (
             <>
@@ -638,7 +635,7 @@ export default function Lanyard({
                   Telecom &amp; Network
                 </p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-mist/50">
-                  Politeknik Negeri Semarang
+                  Engineering
                 </p>
               </div>
 
