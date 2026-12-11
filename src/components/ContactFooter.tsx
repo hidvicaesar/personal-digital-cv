@@ -67,6 +67,7 @@ export function ContactFooter() {
   };
 
   const scrollToTop = () => {
+    window.history.replaceState(null, '', '#home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

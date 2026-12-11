@@ -63,8 +63,9 @@ export function Navbar() {
     closeMobile = false
   ) => {
     if (closeMobile) setMobileOpen(false);
-    if (href === '#top') {
+    if (href === '#home') {
       e.preventDefault();
+      window.history.replaceState(null, '', '#home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -81,8 +82,8 @@ export function Navbar() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Left: Brand Logo */}
           <a
-            href="#top"
-            onClick={(e) => handleNavClick(e, '#top')}
+            href="#home"
+            onClick={(e) => handleNavClick(e, '#home')}
             className="group inline-flex items-baseline gap-0.5 text-2xl font-black tracking-tight text-paper transition-colors hover:text-white"
             aria-label={`${profileData.brandName} Home`}
           >

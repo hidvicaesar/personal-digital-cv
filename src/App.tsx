@@ -48,7 +48,7 @@ function App() {
 
       {/* Single-Page Editorial Flow with Sheet-Stacking Transitions */}
       <main>
-        <Hero />
+        <Hero isRevealed={hasEntered} />
         <TechMarquee />
         <AboutSection />
         <ExperienceEducation />

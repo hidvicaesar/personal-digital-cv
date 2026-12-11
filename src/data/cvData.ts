@@ -12,7 +12,7 @@ import type {
 } from '../types/cv';
 
 export const navLinks: NavLinkItem[] = [
-  { label: 'Home', href: '#top' },
+  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
@@ -22,7 +22,7 @@ export const navLinks: NavLinkItem[] = [
 ];
 
 export const profileData: ProfileData = {
-  brandName: 'HIDVI',
+  brandName: 'HIDVICAESAR',
   fullName: 'Hidvicaesar Ayangfaana Hafidz',
   initials: 'HH',
   roleBadge: 'Telecom & Network Engineer',

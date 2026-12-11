@@ -3,13 +3,18 @@ import { motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { profileData } from '../data/cvData';
 
-export function Hero() {
+interface HeroProps {
+  isRevealed?: boolean;
+}
+
+export function Hero({ isRevealed = true }: HeroProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const brandChars = Array.from(profileData.brandName);
 
   return (
     <section
-      id="top"
+      id="home"
       className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-ink px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28"
     >
       {/* Subtle Ambient Ember Glow */}
@@ -24,26 +29,91 @@ export function Hero() {
 
       {/* Center Balanced Kinetic Stage */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-7xl flex-col justify-center py-8 sm:py-12">
-        <motion.h1
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="select-none text-[clamp(3.3rem,12vw,11.25rem)] font-black uppercase leading-[0.86] tracking-[-0.04em]"
-        >
-          <span className="hero-heading block">Hi, i&apos;m</span>
-          <span className="mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-            <span className="heading-ember">{profileData.brandName}</span>
-            <span className="hero-heading text-[clamp(1.45rem,3.6vw,3.25rem)] font-bold tracking-tight">
-              / {profileData.roleBadge}
-            </span>
+        <h1 className="select-none text-[clamp(2.5rem,9.5vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
+          {/* Line 1: Masked slide-up reveal for "Hi, i'm" */}
+          <span className="block overflow-hidden pb-1">
+            <motion.span
+              initial={{ y: '110%', opacity: 0 }}
+              animate={
+                isRevealed ? { y: '0%', opacity: 1 } : { y: '110%', opacity: 0 }
+              }
+              transition={{
+                duration: 0.72,
+                delay: 0.22,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="hero-heading block pr-2 will-change-transform"
+            >
+              Hi, i&apos;m
+            </motion.span>
           </span>
-        </motion.h1>
+
+          {/* Line 2: Staggered character-by-character reveal for brandName + slide-in roleBadge */}
+          <span className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <span
+              aria-label={profileData.brandName}
+              className="inline-flex flex-wrap pr-2 sm:pr-4"
+            >
+              {brandChars.map((char, idx) => (
+                <motion.span
+                  key={`${char}-${idx}`}
+                  initial={{ y: 44, opacity: 0, filter: 'blur(8px)' }}
+                  animate={
+                    isRevealed
+                      ? { y: 0, opacity: 1, filter: 'blur(0px)' }
+                      : { y: 44, opacity: 0, filter: 'blur(8px)' }
+                  }
+                  transition={{
+                    duration: 0.52,
+                    delay: 0.34 + idx * 0.035,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{
+                    y: -6,
+                    transition: { duration: 0.18, ease: 'easeOut' },
+                  }}
+                  className="heading-ember inline-block pr-[0.05em] -mr-[0.05em] tracking-normal will-change-transform"
+                >
+                  {char === ' ' ? '\u00A0' : char}
+                </motion.span>
+              ))}
+            </span>
+
+            <motion.span
+              initial={{ x: -24, opacity: 0, filter: 'blur(6px)' }}
+              animate={
+                isRevealed
+                  ? { x: 0, opacity: 1, filter: 'blur(0px)' }
+                  : { x: -24, opacity: 0, filter: 'blur(6px)' }
+              }
+              transition={{
+                duration: 0.65,
+                delay: 0.38 + brandChars.length * 0.035,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-flex items-baseline gap-2 pr-1 text-[clamp(1.35rem,3.2vw,3rem)] font-bold tracking-tight will-change-transform"
+            >
+              <span className="text-ember">/</span>
+              <span className="hero-heading">{profileData.roleBadge}</span>
+              <motion.span
+                aria-hidden="true"
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1.05,
+                  ease: 'easeInOut',
+                }}
+                className="inline-block h-[0.75em] w-[3px] translate-y-[0.06em] bg-ember"
+              />
+            </motion.span>
+          </span>
+        </h1>
 
         {/* Balanced Profile Card + CTA Row */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
+          transition={{ duration: 0.75, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
           className="mt-12 grid grid-cols-1 items-center gap-6 sm:mt-16 lg:grid-cols-12"
         >
           {/* Profile Identity Card with Geometric Avatar Fallback */}
