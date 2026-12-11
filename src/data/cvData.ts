@@ -29,7 +29,7 @@ export const profileData: ProfileData = {
   edition: 'Digital CV / Vol. 26',
   location: 'Semarang, Indonesia',
   headlineSub:
-    'Mahasiswa D4 Teknik Telekomunikasi yang membangun sistem jaringan nirkabel, otomasi NOC, dan antarmuka web modern.',
+    'Telecommunications Engineering student who builds wireless network systems, NOC automation, and modern web interfaces.',
   avatarUrl: '/images/profile.webp',
   email: 'hidvicaesar1847@gmail.com',
   instagramUrl: 'https://www.instagram.com/hidvicaesar/',
