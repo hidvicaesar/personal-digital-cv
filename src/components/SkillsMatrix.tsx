@@ -96,24 +96,31 @@ export function SkillsMatrix() {
         </div>
 
         {/* Filtered Skills Cards Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill) => {
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {filteredSkills.map((skill, idx) => {
               const Icon = categoryIcons[skill.category];
               const bars = levelToBars(skill.level);
 
               return (
                 <motion.article
                   key={skill.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -8 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex flex-col justify-between rounded-3xl border border-paper-ink/15 bg-white/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ember/60 hover:bg-white/90 hover:shadow-[0_18px_40px_rgba(26,23,20,0.08)]"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.28,
+                    delay: Math.min(idx * 0.03, 0.24),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -4, transition: { duration: 0.18 } }}
+                  className="group flex flex-col justify-between rounded-3xl border border-paper-ink/15 bg-white/60 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-ember/60 hover:bg-white/90 hover:shadow-[0_18px_40px_rgba(26,23,20,0.08)]"
                 >
                   <div>
                     {/* Top Row: Category + Signal Level */}
@@ -178,8 +185,8 @@ export function SkillsMatrix() {
                 </motion.article>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
