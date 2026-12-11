@@ -12,6 +12,12 @@ Dibangun sebagai identitas digital berbasis web (*Single-Page Application*) deng
 
 ---
 
+## Preview
+
+![Preview Website HIDVICAESAR°](./docs/preview.jpg)
+
+---
+
 ## Ringkasan Proyek
 
 Website ini dirancang untuk menampilkan profil profesional, riwayat pendidikan dan pengalaman, proyek rekayasa (Wireless/RF, NOC, Web, AI & IoT), matriks keahlian, serta galeri sertifikasi secara interaktif—melampaui keterbatasan CV PDF statis.
@@ -58,6 +64,8 @@ Seluruh bagian utama disajikan dalam alur editorial responsif (`360px`–`1440px
 
 ```text
 Personal-digital-cv/
+├── docs/
+│   └── preview.jpg                   # Tangkapan layar pratinjau halaman utama untuk README
 ├── public/
 │   ├── images/
 │   │   ├── certificates/
