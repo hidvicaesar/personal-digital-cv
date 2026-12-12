@@ -620,7 +620,7 @@ export default function Lanyard({
               {/* Top Slot Punch */}
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ember">
-                  PASS / 2026
+                  01/E11
                 </span>
                 <div className="h-3 w-11 rounded-full border border-mist/20 bg-black" />
                 <span className="font-mono text-[10px] text-mist/45">ID-01</span>
