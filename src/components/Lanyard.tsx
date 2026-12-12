@@ -58,7 +58,7 @@ export default function Lanyard({
   breeze = 0.5,
   interactive = true,
   intro = true,
-  badgeHandle = '@hidvicaesar',
+  badgeHandle = '@hidvi',
   badgeName = 'Hidvicaesar Ayangfaana Hafidz',
   badgeRole = '',
   className = '',
