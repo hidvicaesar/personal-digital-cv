@@ -8,7 +8,6 @@ export interface ProfileData {
   fullName: string;
   initials: string;
   roleBadge: string;
-  edition: string;
   location: string;
   headlineSub: string;
   avatarUrl: string;
