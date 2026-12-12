@@ -169,24 +169,18 @@ export function CertificatesArchive({
           }}
           className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10"
         >
-          {/* Left Column (~40%): Clean Image-First Preview Card */}
+          {/* Left Column (~40%): Ultra-Clean Image-First Preview Card */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
             <div className="relative overflow-hidden rounded-[28px] border border-mist/15 bg-ink-soft p-5 shadow-[0_24px_65px_rgba(0,0,0,0.65)] sm:rounded-[32px] sm:p-6">
-              {/* Top Row: Counter + Year */}
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex items-baseline gap-1.5 font-black tracking-tight">
-                  <span className="text-2xl text-ember sm:text-3xl">
-                    {activeCert.number}
-                  </span>
-                  <span className="text-sm text-mist/40">/ {paddedTotal}</span>
-                </div>
-
-                <span className="rounded-full border border-mist/15 bg-ink px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-paper">
-                  {activeCert.year}
+              {/* Top Row: Counter */}
+              <div className="mb-4 flex items-baseline gap-1.5 font-black tracking-tight">
+                <span className="text-2xl text-ember sm:text-3xl">
+                  {activeCert.number}
                 </span>
+                <span className="text-sm text-mist/40">/ {paddedTotal}</span>
               </div>
 
-              {/* Blur-to-Sharp Certificate Image + Minimal Caption */}
+              {/* Blur-to-Sharp Certificate Image + Clean Title */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeCert.id}
@@ -201,41 +195,25 @@ export function CertificatesArchive({
                     onClick={() => onSelectCertificate(activeCert)}
                   />
 
-                  <div className="space-y-1 px-0.5">
-                    <h3 className="line-clamp-2 text-lg font-extrabold uppercase leading-snug tracking-tight text-paper sm:text-xl">
-                      {activeCert.title}
-                    </h3>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ember">
-                      {activeCert.issuer}
-                    </p>
-                  </div>
+                  <h3 className="line-clamp-2 px-0.5 text-lg font-extrabold uppercase leading-snug tracking-tight text-paper sm:text-xl">
+                    {activeCert.title}
+                  </h3>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Progress Line + Compact Action */}
-              <div className="mt-5 space-y-3.5 border-t border-mist/10 pt-4">
-                <div className="h-1 w-full overflow-hidden rounded-full bg-mist/10">
-                  <motion.div
-                    key={`${activeCert.id}-${isPaused ? 'paused' : 'play'}`}
-                    initial={{ scaleX: isPaused ? 1 : 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={
-                      isPaused
-                        ? { duration: 0.15 }
-                        : { duration: 4, ease: 'linear' }
-                    }
-                    className="h-full origin-left bg-gradient-to-r from-[#ff8a4c] to-ember"
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectCertificate(activeCert)}
-                  className="group inline-flex w-full items-center justify-between rounded-full border border-mist/15 bg-ink px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-paper transition-colors hover:border-ember hover:bg-ember hover:text-white"
-                >
-                  <span>View Details</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+              {/* Slim Progress Line */}
+              <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-mist/10">
+                <motion.div
+                  key={`${activeCert.id}-${isPaused ? 'paused' : 'play'}`}
+                  initial={{ scaleX: isPaused ? 1 : 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={
+                    isPaused
+                      ? { duration: 0.15 }
+                      : { duration: 4, ease: 'linear' }
+                  }
+                  className="h-full origin-left bg-gradient-to-r from-[#ff8a4c] to-ember"
+                />
               </div>
             </div>
           </div>

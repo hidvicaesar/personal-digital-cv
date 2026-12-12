@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { profileData } from '../data/cvData';
 import TechText from './TechText';
 import TextType from './TextType';
@@ -124,13 +124,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
               {profileData.headlineSub}
             </p>
 
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#ff8a4c] via-ember to-ember-deep px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_12px_36px_rgba(255,90,31,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(255,90,31,0.45)] sm:text-sm"
-            >
-              <span>Contact Me</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+
           </motion.div>
         </div>
 

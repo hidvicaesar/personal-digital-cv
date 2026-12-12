@@ -1,14 +1,15 @@
 # HIDVICAESAR° — Personal Digital CV
 
 **Interactive Personal Digital CV** milik **Hidvicaesar Ayangfaana Hafidz** — Mahasiswa Sarjana Terapan (D4) Teknik Telekomunikasi, Politeknik Negeri Semarang.  
-Dibangun sebagai identitas digital berbasis web (*Single-Page Application*) dengan estetika **Neo-Brutalist Kinetic Typography**, kontras latar gelap `#0c0c0c` dan krem hangat `#ece7dd`, aksen oranye ember `#ff5a1f`, serta animasi interaktif yang ringan dan sepenuhnya *zero-backend*.
+Dibangun sebagai identitas digital berbasis web (*Single-Page Application*) dengan estetika **Neo-Brutalist Kinetic Typography**, kontras latar gelap `#0c0c0c` dan krem hangat `#ece7dd`, aksen oranye ember `#ff5a1f`, efek kanvas interaktif (*Blueprint `TechText`*, *3D Physics `Lanyard`*, *Scroll-Reactive Cosmic Dust*), serta performa tinggi *zero-backend* yang aktif di **Vercel**.
 
 ![React](https://img.shields.io/badge/React-18-0c0c0c?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-0c0c0c?style=flat-square&logo=typescript&logoColor=3178C6)
 ![Vite](https://img.shields.io/badge/Vite-6-0c0c0c?style=flat-square&logo=vite&logoColor=646CFF)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3-0c0c0c?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
 ![Motion](https://img.shields.io/badge/Motion-React-ff5a1f?style=flat-square)
-![Vercel](https://img.shields.io/badge/Deploy-Vercel_Ready-0c0c0c?style=flat-square&logo=vercel&logoColor=ece7dd)
+![Simple Icons](https://img.shields.io/badge/Logos-Simple_Icons-0c0c0c?style=flat-square)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel_Live-0c0c0c?style=flat-square&logo=vercel&logoColor=ece7dd)
 
 ---
 
@@ -18,21 +19,25 @@ Dibangun sebagai identitas digital berbasis web (*Single-Page Application*) deng
 
 ---
 
-## Ringkasan Proyek
+## Ringkasan Proyek & Fitur Utama
 
-Website ini dirancang untuk menampilkan profil profesional, riwayat pendidikan dan pengalaman, proyek rekayasa (Wireless/RF, NOC, Web, AI & IoT), matriks keahlian, serta galeri sertifikasi secara interaktif—melampaui keterbatasan CV PDF statis.
+Website ini menyajikan profil profesional, riwayat pendidikan dan pengalaman, proyek rekayasa (Wireless/RF, NOC, Web, AI & IoT), matriks keahlian, serta galeri sertifikasi secara interaktif—melampaui keterbatasan CV PDF statis.
 
-Seluruh bagian utama disajikan dalam alur editorial responsif (`360px`–`1440px+`):
+Seluruh pengalaman disusun responsif untuk layar *smartphone* (`360px`) hingga *desktop* (`1440px+`):
 
-1. **Interactive Intro Gate (`IntroLoader`)** — Animasi pembuka `INITIALIZING` → `READY` → tombol **`START`** pada kunjungan pertama (tersimpan di `sessionStorage`; saat *reload* di `/#home`, `/#skills`, dll. langsung masuk dengan transisi *fade* ringan tanpa mengubah posisi *scroll*).
-2. **Personal Profile (`Hero`)** — Tipografi kinetik beranimasi huruf-per-huruf (`HI, I'M HIDVICAESAR / TELECOM & NETWORK ENGINEER`), foto profil (`profile.webp`) dengan *graceful monogram fallback* (`HH`), ringkasan peran, dan CTA langsung.
-3. **Dual-Row Tech Marquee** — Pita teknologi tanpa henti bergerak berlawanan arah dengan efek pudar tepi (`.edge-fade`) untuk ekosistem Networking/Infra/OS dan Software/Cloud/AI.
-4. **About Me** — Narasi profil dengan animasi **character-by-character scroll reveal** (`opacity: 0.15 → 1.0`) serta 3 metrik pencapaian utama (`D4`, `6+ Projects`, `6+ Certifications`).
-5. **Education & Experience** — *Cream sheet* bernomor besar (`01`–`03`) dimulai dari pendidikan formal (*Politeknik Negeri Semarang*), pengalaman magang industri (*PT. Indosat Ooredoo Hutchison*), dan kolaborasi riset/organisasi.
-6. **Projects** — 6 proyek unggulan dengan **Sticky Stacking Cards**, filter kategori (`All`, `Networking & Wireless`, `Web & Systems`, `AI & IoT`), dan **Modal Detail Arsitektur** (*Problem Statement, Technical Solution, Measured Impact, Tech Stack*).
-7. **Skills** — Matriks *Hard Skills* dan *Soft Skills* dengan filter *pill* interaktif bertransisi mulus (`All`, `Telecom & RF`, `Network Ops`, `Software & Web`, `AI & IoT`, `Soft Skills`) dan indikator level sinyal.
-8. **Certificates** — **Split-Screen Interactive Archive** dengan pratinjau gambar sertifikat asli (`cert-01.webp`–`cert-06.webp`), transisi *blur-to-sharp*, *auto-cycle* tiap `4 detik` (jeda otomatis saat *hover*/fokus/modal), serta modal pratinjau penuh.
-9. **Contact** — Tipografi editorial `LET'S BUILD SOMETHING ↗`, tombol **Copy Email** satu klik dengan notifikasi *toast* `"Email Copied!"`, 4 kanal koneksi bersih (**Email**, **Instagram**, **LinkedIn**, **GitHub**), serta tombol `Back to top ↑`.
+1. **Interactive Intro Gate (`IntroLoader`) & Smart Reload Veil** — Layar pembuka `LOADING STATUS` / `ステータスをロード中` (`INITIALIZING` → `READY` → tombol **`START`**) pada kunjungan pertama. Status tersimpan di `sessionStorage`, sehingga saat *reload* di `/#home`, `/#skills`, dll. langsung masuk dengan *fade* ringan tanpa mengubah posisi *scroll*.
+2. **Scroll-Reactive Ember Backdrop (`ScrollBackdrop`)** — Satu kanvas `<canvas>` ringan di latar belakang dengan partikel *parallax* 3 lapis (krem & oranye ember) dan dua cahaya ambient oranye lembut yang merespons kecepatan *scroll*, otomatis *pause* saat tab tidak aktif, dan hemat daya di HP.
+3. **2-Column Interactive Hero (`Hero` + `TechText` + `TextType` + `Lanyard`)**:
+   - **`HELLO, I'M`** tampil bersih (*metallic gradient*), diikuti **`HIDVI / CAESAR`** raksasa 2 baris dengan efek kanvas **`TechText`** (*dashed wireframe blueprint* oranye, kotak seleksi meluncur + label koordinat/dimensi, *blinking pixel specks*, `clickKick` riak pegas, `draggable`, dan *auto-sweep*).
+   - **`/ TELECOMMUNICATION ENGINEER` ↔ `/ NETWORK ENGINEER`** menggunakan efek mengetik **`TextType`** dengan kursor underscore `_` oranye dan penghapusan *backspace*.
+   - **3D Interactive `Lanyard` ID Badge** di sisi kanan yang menggantung menggunakan simulasi tali *Verlet rope physics*, klip logam *silver*, foto profil `/images/profile.webp`, pantulan *glossy* dinamis, bisa ditarik/diayun (*drag*), dan diklik untuk membalik ke sisi belakang kartu (`HIDVI° PASS / 2026`).
+4. **Minimalist Official Brand Logo Marquee (`TechMarquee`)** — Pita 2 baris tanpa kotak kartu menampilkan **15 logo brand vektor resmi** (`simple-icons`: Cisco, Linux, Docker, Wireshark, Grafana, Ubuntu, VMware, Python, React, TypeScript, Go, FastAPI, Tailwind CSS, Git, Google Cloud) yang menyala oranye saat di-*hover*.
+5. **About Me (`AboutSection`)** — Narasi minat, karakter kerja, dan tujuan karier dengan animasi **character-by-character scroll reveal** (`opacity: 0.15 → 1.0`) serta 3 metrik utama (`D4`, `6+ Projects`, `6+ Certifications`).
+6. **Education & Experience (`ExperienceEducation`)** — *Floating cream sheet* bernomor besar (`01`–`03`) dimulai dari pendidikan formal (*Politeknik Negeri Semarang*), magang industri (*PT. Indosat Ooredoo Hutchison*), hingga kontribusi riset & organisasi kampus (`#education-experience`).
+7. **Projects (`StickyProjects`)** — 6 proyek unggulan dalam **Sticky Stacking Cards**, filter domain (`All`, `Networking & Wireless`, `Web & Systems`, `AI & IoT`), dan modal studi kasus bersih (*Problem Statement, Technical Solution, Measured Impact, Tech Stack*).
+8. **Skills (`SkillsMatrix`)** — 12 *Hard Skills* & *Soft Skills* dengan tombol *pill* filter bertransisi 60fps (`AnimatePresence mode="wait"`) dan indikator level sinyal 3-bar.
+9. **Certificates (`CertificatesArchive`)** — **Split-Screen Image-First Archive** dengan pratinjau minimalis (`01 / 06`, gambar sertifikat asli `cert-01.webp`–`cert-06.webp`, judul, garis progres `4 detik`), jeda otomatis saat *hover*/fokus/modal, dan modal pratinjau penuh.
+10. **Contact (`ContactFooter`)** — Tipografi editorial `LET'S BUILD SOMETHING ↗`, tombol **Copy Email** satu klik dengan notifikasi *toast* `"Email Copied!"`, 4 kanal koneksi bersih (**Email**, **Instagram**, **LinkedIn**, **GitHub**), serta tombol `Back to top ↑`.
 
 ---
 
@@ -40,11 +45,11 @@ Seluruh bagian utama disajikan dalam alur editorial responsif (`360px`–`1440px
 
 | Lapisan | Teknologi | Keterangan |
 | :--- | :--- | :--- |
-| **Core Framework** | React 18 + Vite + TypeScript | Modular per komponen, *vendor chunk splitting*, dan *zero-config* di Vercel |
+| **Core Framework** | React 18 + Vite 6 + TypeScript 5.6 | Modular per komponen, *vendor chunk splitting*, *zero-config* Vercel |
 | **Styling Engine** | Tailwind CSS v3 + PostCSS | Instalasi lokal via Vite dengan token warna & utilitas responsif kustom |
-| **Animation Engine** | Motion (`motion/react`) | Animasi berbasis GPU (`useScroll`, `useTransform`, `AnimatePresence`) |
-| **Iconography** | Lucide React | Ikon vektor minimal hanya untuk elemen navigasi & platform fungsional |
-| **Typography** | Google Fonts (`Kanit`) | Bobot `400`–`900` untuk karakter tipografi *bold condensed* |
+| **Animation & Physics** | Motion (`motion/react`) + Custom HTML5 Canvas | Animasi UI GPU-accelerated, Verlet rope physics (`Lanyard`), & Blueprint canvas (`TechText`, `ScrollBackdrop`) |
+| **Brand Logos & Icons** | `simple-icons` + `lucide-react` | Logo brand teknologi resmi untuk marquee & ikon fungsional minimal |
+| **Typography** | Google Fonts (`Kanit`) | Bobot `400`–`900` (dipangkas agar unduhan font lebih cepat) |
 
 ### Palet Warna (`tailwind.config.js`)
 
@@ -63,7 +68,7 @@ Seluruh bagian utama disajikan dalam alur editorial responsif (`360px`–`1440px
 ## Struktur Direktori
 
 ```text
-Personal-digital-cv/
+personal-digital-cv/
 ├── docs/
 │   └── preview.jpg                   # Tangkapan layar pratinjau halaman utama untuk README
 ├── public/
@@ -75,30 +80,36 @@ Personal-digital-cv/
 │   │   │   ├── cert-04.webp          # Sertifikat 04 — Google Cloud Arcade Facilitator
 │   │   │   ├── cert-05.webp          # Sertifikat 05 — Cisco NetAcad
 │   │   │   └── cert-06.webp          # Sertifikat 06 — Dicoding Python & SQL
-│   │   └── profile.webp              # Foto profil utama (fallback otomatis "HH" jika kosong)
+│   │   └── profile.webp              # Foto profil utama untuk Lanyard ID Badge
 │   └── favicon.svg                   # Favicon kustom H°
 ├── src/
 │   ├── components/
 │   │   ├── IntroLoader.tsx           # Layar pembuka INITIALIZING -> READY -> START
-│   │   ├── Navbar.tsx                # Fixed glass header + mobile menu drawer
-│   │   ├── Hero.tsx                  # Kinetic hero + animasi huruf + profil
-│   │   ├── TechMarquee.tsx           # Dual-row infinite logo marquee (.edge-fade)
+│   │   ├── ScrollBackdrop.tsx        # Kanvas latar partikel parallax & cahaya oranye
+│   │   ├── Navbar.tsx                # Fixed glass header + scroll-spy + mobile drawer
+│   │   ├── Hero.tsx                  # 2-column Hero (TechText, TextType, Lanyard)
+│   │   ├── TechText.tsx              # Kanvas teks blueprint interaktif multi-baris
+│   │   ├── TextType.tsx              # Efek mengetik & backspace dengan kursor glide
+│   │   ├── Lanyard.tsx               # ID Badge 3D glossy dengan simulasi tali Verlet physics
+│   │   ├── TechMarquee.tsx           # Dual-row logo brand resmi tanpa kotak kartu
 │   │   ├── AboutSection.tsx          # Scroll-linked character-by-character reveal
-│   │   ├── ExperienceEducation.tsx   # Cream sheet numbered list (01–03)
+│   │   ├── ExperienceEducation.tsx   # Floating cream sheet Education & Experience (01–03)
 │   │   ├── StickyProjects.tsx        # Sticky stacking cards + filter + Case Study modal
-│   │   ├── SkillsMatrix.tsx          # Cream sheet interactive pill filter matrix
-│   │   ├── CertificatesArchive.tsx   # Split-screen certificate gallery + preview modal
+│   │   ├── SkillsMatrix.tsx          # Floating cream sheet filter pill 60fps
+│   │   ├── CertificatesArchive.tsx   # Split-screen image-first archive + preview modal
 │   │   └── ContactFooter.tsx         # Editorial CTA + Copy Email + 4 kanal koneksi
 │   ├── data/
 │   │   └── cvData.ts                 # Single source of truth seluruh konten CV
 │   ├── types/
 │   │   └── cv.ts                     # Definisi interface TypeScript ketat
-│   ├── App.tsx                       # Orkestrasi layout, intro gate, & state modal
+│   ├── App.tsx                       # Orkestrasi layout, intro/reload gate, & state modal
 │   ├── main.tsx                      # Entry point React
 │   └── index.css                     # Custom CSS (.grain, .hero-heading, .heading-ember, .edge-fade)
 ├── index.html                        # Google Fonts Kanit & SEO meta tags
 ├── tailwind.config.js                # Token warna, font, dan keyframes marquee
 ├── vite.config.ts                    # Konfigurasi bundler Vite & vendor manualChunks
+├── prd.md                            # PRD v3.0 (Spesifikasi Awal)
+├── prd2.md                           # PRD v4.0 (Spesifikasi Lengkap Setelah Pembaruan)
 ├── package.json
 └── README.md
 ```
@@ -141,9 +152,9 @@ npm run preview
 
 ## Kustomisasi Konten CV
 
-Seluruh data profil, pendidikan, pengalaman, proyek, keahlian, dan sertifikat terpusat di satu file:
+Seluruh teks profil, pendidikan, pengalaman, proyek, keahlian, dan sertifikat terpusat di satu file:
 - **Konten CV:** edit [`src/data/cvData.ts`](src/data/cvData.ts).
-- **Foto profil:** ganti `public/images/profile.webp`.
+- **Foto profil (Lanyard):** ganti `public/images/profile.webp`.
 - **Gambar sertifikat:** ganti `public/images/certificates/cert-01.webp` hingga `cert-06.webp`.
 
 ---
