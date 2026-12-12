@@ -26,7 +26,6 @@ export const profileData: ProfileData = {
   fullName: 'Hidvicaesar Ayangfaana Hafidz',
   initials: 'HH',
   roleBadge: 'Telecom & Network Engineer',
-  edition: 'Digital CV / Vol. 26',
   location: 'Semarang, Indonesia',
   headlineSub:
     'Telecommunications Engineering student who builds wireless network systems, NOC automation, and modern web interfaces.',

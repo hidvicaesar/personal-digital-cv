@@ -161,7 +161,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
               breeze={0.5}
               interactive
               intro={isRevealed}
-              badgeHandle="@hidvicaesar"
+              badgeHandle="@hidvi"
               badgeName="Hidvicaesar A. Hafidz"
               badgeRole=""
               className="h-full"
