@@ -213,7 +213,8 @@ const INTRO_LENGTH: Record<CircularCarouselIntro, number> = {
   spin: 1800,
   none: 0,
 };
-const TILES = 8;
+const TILES_DESKTOP = 8;
+const TILES_MOBILE = 4;
 const OVERLAP = 2.5;
 const DRAG_THRESHOLD = 5;
 const SPRING = 118;
@@ -319,6 +320,15 @@ const CircularCarousel = ({
   const tiltValue = tilt ?? layout.tilt;
   const curveValue = layout.billboard ? 0 : clamp(curve ?? layout.curve, 0, 1);
   const reduced = usePrefersReducedMotion();
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const cardW = Math.max(40, cardWidth);
   const cardH = cardW / clamp(aspectRatio, 0.2, 5);
@@ -333,8 +343,10 @@ const CircularCarousel = ({
     return Math.max(chord + (arc - chord) * curveValue, along * 0.6);
   }, [count, along, gap, curveValue, layout.spread]);
 
+  const tileCount = isMobile ? TILES_MOBILE : TILES_DESKTOP;
+
   const tiles = useMemo<Tile[]>(() => {
-    const total = curveValue > 0.001 ? TILES : 1;
+    const total = curveValue > 0.001 ? tileCount : 1;
     const length = along / total;
     const bend = curveValue > 0.001 ? radius / curveValue : 0;
     return Array.from({ length: total }, (_, index) => {
@@ -352,13 +364,15 @@ const CircularCarousel = ({
           : `translate3d(${shift}px, 0px, ${depth}px) rotateY(${turn}deg)`;
       return { index, total, start, end, size: end - start, move };
     });
-  }, [along, axis, curveValue, layout.inward, radius]);
+  }, [along, axis, curveValue, layout.inward, radius, tileCount]);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lastTransformsRef = useRef<string[]>([]);
+  const lastFadesRef = useRef<number[]>([]);
   const wakeRef = useRef<() => void>(() => {});
   const measureRef = useRef<() => void>(() => {});
   const activeRef = useRef(0);
@@ -709,13 +723,24 @@ const CircularCarousel = ({
         if (mod.lift) {
           transform += s.axis === 'x' ? ` translateX(${mod.lift}px)` : ` translateY(${mod.lift}px)`;
         }
-        card.style.transform = transform;
+        if (lastTransformsRef.current[index] !== transform) {
+          lastTransformsRef.current[index] = transform;
+          card.style.transform = transform;
+        }
 
         const world = wrap(base + angle);
         const facing = Math.cos(world * TO_RAD);
         if (s.layout.inward) card.style.visibility = Math.abs(world) > 86 ? 'hidden' : '';
         const fade = s.depthFade * Math.pow((1 - facing) / 2, 1.25);
-        card.style.setProperty('--cc-depth', fade.toFixed(3));
+        const prevFade = lastFadesRef.current[index];
+        if (prevFade === undefined || Math.abs(fade - prevFade) > 0.012) {
+          lastFadesRef.current[index] = fade;
+          const fadeValue = fade.toFixed(3);
+          const fadeEls = card.querySelectorAll<HTMLElement>('[data-cc-fade]');
+          for (let f = 0; f < fadeEls.length; f++) {
+            fadeEls[f].style.opacity = fadeValue;
+          }
+        }
       }
 
       const index = ((Math.round(-state.angle / s.step) % s.count) + s.count) % s.count || 0;
@@ -1006,7 +1031,6 @@ const CircularCarousel = ({
               className="pointer-events-none absolute block max-w-none select-none object-cover [-webkit-user-drag:none]"
               src={item.src}
               alt=""
-              loading="lazy"
               draggable={false}
               decoding="async"
               onError={() =>
@@ -1021,7 +1045,6 @@ const CircularCarousel = ({
               className="pointer-events-none absolute block max-w-none select-none object-cover [-webkit-user-drag:none] animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]"
               src={gone.src}
               alt=""
-              loading="lazy"
               draggable={false}
               decoding="async"
               style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
@@ -1030,7 +1053,10 @@ const CircularCarousel = ({
           {back && (
             <div className="pointer-events-none absolute inset-0 bg-black opacity-[var(--cc-inner)]" />
           )}
-          <div className="pointer-events-none absolute inset-0 bg-[var(--cc-fade)] opacity-[var(--cc-depth,0)]" />
+          <div
+            data-cc-fade=""
+            className="pointer-events-none absolute inset-0 bg-[var(--cc-fade)] opacity-0"
+          />
         </div>
       </div>
     );
