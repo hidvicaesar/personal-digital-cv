@@ -11,6 +11,7 @@ import {
   Mail,
 } from 'lucide-react';
 import { profileData } from '../data/cvData';
+import { TRexGame } from './TRexGame';
 
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -199,6 +200,9 @@ export function ContactFooter() {
             })}
           </div>
         </div>
+
+        {/* On-Demand T-Rex Runner Mini-Game (Below Contact, Before Footer) */}
+        <TRexGame />
 
         {/* Footer Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-mist/10 pt-8 text-xs uppercase tracking-[0.16em] text-mist/45 sm:flex-row">

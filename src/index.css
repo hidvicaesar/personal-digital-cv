@@ -80,13 +80,88 @@
   animation-play-state: paused;
 }
 
+/* SlideCommit idle invitation animations (100% GPU transform/opacity — zero repaint) */
+@keyframes slide-sheen-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes slide-handle-nudge {
+  0%,
+  58%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  70% {
+    transform: translate3d(8px, 0, 0);
+  }
+  79% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  87% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+@keyframes slide-chevron-wave {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+@keyframes slide-pulse-ring {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+.slide-commit-sheen {
+  animation: slide-sheen-sweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.slide-commit-nudge {
+  animation: slide-handle-nudge 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.slide-commit-chevron {
+  animation: slide-chevron-wave 1.5s ease-in-out infinite;
+}
+
+.slide-commit-ring {
+  animation: slide-pulse-ring 2.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .slide-commit-sheen,
+  .slide-commit-nudge,
+  .slide-commit-chevron,
+  .slide-commit-ring {
     animation: none;
   }
 }
