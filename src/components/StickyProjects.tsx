@@ -7,8 +7,9 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { projectCategories, projectsList } from '../data/cvData';
+import { projectCategories, projectGalleryList, projectsList } from '../data/cvData';
 import type { ProjectFilter, ProjectItem } from '../types/cv';
+import CircularCarousel from './CircularCarousel';
 
 interface StickyCardProps {
   project: ProjectItem;
@@ -220,6 +221,53 @@ export function StickyProjects({ onSelectProject }: StickyProjectsProps) {
           projects={filteredProjects}
           onSelectProject={onSelectProject}
         />
+
+        {/* Project Visual Gallery (3D Circular Carousel) */}
+        <div className="mt-20 border-t border-mist/10 pt-14 sm:mt-24 sm:pt-16">
+          <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-ember">
+                Project Visuals &amp; Lab Snapshots
+              </p>
+              <h3 className="hero-heading text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl">
+                Documentation <span className="heading-ember">Gallery</span>
+              </h3>
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mist/45">
+              Drag or Click to Rotate
+            </p>
+          </div>
+
+          <div className="relative h-[360px] w-full sm:h-[520px] lg:h-[600px]">
+            <CircularCarousel
+              items={projectGalleryList}
+              preset="cylinder"
+              intro="rise"
+              cardWidth={360}
+              aspectRatio={1.333}
+              speed={14}
+              captions={false}
+              gap={32}
+              tilt={-5}
+              curve={1}
+              perspective={3000}
+              autoplay="drift"
+              interval={3}
+              direction="left"
+              momentum={0.6}
+              snap
+              pauseOnHover
+              focusOnClick
+              draggable
+              parallax={0.3}
+              stretch={0.5}
+              fadeColor="#0c0c0c"
+              depthFade={0.55}
+              innerShade={0.6}
+              cornerRadius={16}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

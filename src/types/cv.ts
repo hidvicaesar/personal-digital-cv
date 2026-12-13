@@ -91,6 +91,13 @@ export interface SkillItem {
   tools: string[];
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  title: string;
+  subtitle: string;
+}
+
 export interface CertificateItem {
   id: string;
   number: string;

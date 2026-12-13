@@ -5,6 +5,7 @@ import type {
   NavLinkItem,
   ProfileData,
   ProjectFilter,
+  ProjectGalleryItem,
   ProjectItem,
   SkillFilter,
   SkillItem,
@@ -88,13 +89,10 @@ export const experienceEducationList: ExperienceEduItem[] = [
     title: 'Sarjana Terapan (D4) Teknik Telekomunikasi',
     organization: 'Politeknik Negeri Semarang',
     period: '2023 – Sekarang',
-    location: 'Semarang, Indonesia',
+    location: '',
     description:
       'Menempuh pendidikan vokasi terapan dengan penekanan pada manajemen jaringan telekomunikasi, komunikasi nirkabel & RF, pemrograman jaringan, sistem tertanam IoT, serta aplikasi web modern.',
     highlights: [
-      'Praktikum intensif konfigurasi Cisco Enterprise, WLAN, routing/switching, dan analisis paket.',
-      'Pengembangan proyek terapan lintas disiplin: NOC dashboard, computer vision IoT, dan sistem skrining kesehatan.',
-      'Aktif mengikuti riset terapan dan kompetisi inovasi teknologi tingkat nasional.',
     ],
   },
   {
@@ -103,28 +101,22 @@ export const experienceEducationList: ExperienceEduItem[] = [
     title: 'IT Support Intern (IT Operations Division)',
     organization: 'PT. Indosat Ooredoo Hutchison',
     period: 'Feb 2026 – Agu 2026',
-    location: 'Semarang, Indonesia',
+    location: '',
     description:
       'Mendukung operasional infrastruktur TI harian, pemeliharaan konektivitas jaringan enterprise, serta eskalasi dan dokumentasi insiden teknis bersama tim IT Operations.',
     highlights: [
-      'Troubleshooting jaringan LAN/WLAN, perangkat kerja, dan layanan operasional internal.',
-      'Pemantauan kesehatan perangkat serta pelaporan insiden secara terstruktur sesuai SLA.',
-      'Kolaborasi lintas divisi dalam dokumentasi aset dan peningkatan efisiensi dukungan TI.',
     ],
   },
   {
     number: '03',
     type: 'Experience',
     title: 'Kontributor Riset & Organisasi Kemahasiswaan',
-    organization: 'Komunitas Riset & Himpunan Teknik Telekomunikasi',
+    organization: 'Komunitas Riset & Humed',
     period: '2024 – Sekarang',
-    location: 'Politeknik Negeri Semarang',
+    location: '',
     description:
       'Berperan aktif dalam kolaborasi tim riset mahasiswa, kepanitiaan kegiatan teknis, dan sesi berbagi pengetahuan seputar jaringan komputer serta pengembangan perangkat lunak di lingkungan kampus.',
     highlights: [
-      'Koordinasi teknis tim lintas keahlian untuk pengembangan prototipe kompetisi nasional.',
-      'Pendampingan praktik dasar jaringan dan pemrograman bagi rekan mahasiswa.',
-      'Pengelolaan dokumentasi teknis proyek dan jadwal deliverable tim.',
     ],
   },
 ];
@@ -227,6 +219,63 @@ export const projectsList: ProjectItem[] = [
       'Membangun server TCP ringan menggunakan Go dengan arsitektur goroutine per koneksi, framing pesan terstruktur, penanganan timeout, serta streaming keluaran eksekusi kembali ke klien.',
     impact:
       'Mampu menangani banyak koneksi simultan dengan penggunaan memori rendah dan latensi respons yang konsisten untuk skenario otomasi jarak jauh.',
+  },
+];
+
+export const projectGalleryList: ProjectGalleryItem[] = [
+  {
+    src: '/images/gallery/gmbr1.webp',
+    alt: 'Dokumentasi Proyek 1 — WLAN 2.4 & 5 GHz Spectrum Analysis',
+    title: 'WLAN Spectrum Analysis',
+    subtitle: 'Networking & Wireless',
+  },
+  {
+    src: '/images/gallery/gmbr2.webp',
+    alt: 'Dokumentasi Proyek 2 — Real-Time NOC Monitoring Dashboard',
+    title: 'NOC Monitoring Dashboard',
+    subtitle: 'Web & Systems',
+  },
+  {
+    src: '/images/gallery/gmbr3.webp',
+    alt: 'Dokumentasi Proyek 3 — Enterprise Cisco vWLC PoC',
+    title: 'Enterprise Cisco vWLC',
+    subtitle: 'Networking & Wireless',
+  },
+  {
+    src: '/images/gallery/gmbr4.webp',
+    alt: 'Dokumentasi Proyek 4 — HemoGuard-Stunt Screening System',
+    title: 'HemoGuard-Stunt',
+    subtitle: 'AI & IoT · BRINathon',
+  },
+  {
+    src: '/images/gallery/gmbr5.webp',
+    alt: 'Dokumentasi Proyek 5 — IoT Smart Lab Vision Monitor',
+    title: 'Smart Lab Vision Monitor',
+    subtitle: 'AI & IoT · YOLO',
+  },
+  {
+    src: '/images/gallery/gmbr6.webp',
+    alt: 'Dokumentasi Proyek 6 — Concurrent TCP Remote Execution',
+    title: 'TCP Remote Execution',
+    subtitle: 'Web & Systems · Go',
+  },
+  {
+    src: '/images/gallery/gmbr7.webp',
+    alt: 'Dokumentasi Proyek 7 — Praktikum & Lab Telekomunikasi',
+    title: 'Dokumentasi 07',
+    subtitle: 'Lab & Engineering',
+  },
+  {
+    src: '/images/gallery/gmbr8.webp',
+    alt: 'Dokumentasi Proyek 8 — Kegiatan & Riset Teknis',
+    title: 'Dokumentasi 08',
+    subtitle: 'Research & Innovation',
+  },
+  {
+    src: '/images/gallery/gmbr9.webp',
+    alt: 'Dokumentasi Proyek 9 — Infrastruktur & Jaringan',
+    title: 'Dokumentasi 09',
+    subtitle: 'Network & Operations',
   },
 ];
 
