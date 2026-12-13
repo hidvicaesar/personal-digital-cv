@@ -1113,17 +1113,15 @@ function TRexCanvas({ isActive, onHighScoreChange }: TRexCanvasProps) {
           style={{ touchAction: 'manipulation' }}
           role="img"
           aria-label="Kanvas mini game T-Rex Runner. Tekan Spasi, Panah Atas, atau ketuk layar untuk melompat."
-          className={`block w-full select-none transition-opacity duration-300 ease-out ${
-            isActive ? 'cursor-pointer opacity-100' : 'pointer-events-none opacity-65'
-          }`}
+          className={`block w-full select-none transition-opacity duration-300 ease-out ${isActive ? 'cursor-pointer opacity-100' : 'pointer-events-none opacity-65'
+            }`}
         />
       </div>
 
       {/* Bottom Controls Bar: shown when game is active */}
       <div
-        className={`flex flex-col gap-3 transition-opacity duration-300 sm:flex-row sm:items-center sm:justify-between ${
-          isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
+        className={`flex flex-col gap-3 transition-opacity duration-300 sm:flex-row sm:items-center sm:justify-between ${isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
         aria-hidden={!isActive}
       >
         <p className="text-xs text-mist/55">
