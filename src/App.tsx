@@ -17,6 +17,7 @@ import {
   CertificatesArchive,
 } from './components/CertificatesArchive';
 import { ContactFooter } from './components/ContactFooter';
+import { ArcadeFloatingButton } from './components/ArcadeFloatingButton';
 import type { CertificateItem, ProjectItem } from './types/cv';
 
 const INTRO_SESSION_KEY = 'hidvi_intro_seen';
@@ -115,6 +116,13 @@ function App() {
       </main>
 
       <ContactFooter />
+
+      {/* Floating Circular Arcade Shortcut — follows scroll until right before TRexGame */}
+      <ArcadeFloatingButton
+        isVisible={Boolean(
+          hasEntered && !selectedProject && !selectedCertificate
+        )}
+      />
 
       {/* Case Study & Credential Detail Modals */}
       <ProjectDetailModal

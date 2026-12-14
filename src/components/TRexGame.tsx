@@ -1225,7 +1225,7 @@ export function TRexGame() {
   }, []);
 
   return (
-    <div ref={sectionRef} className="mb-12 pt-4">
+    <div id="arcade-game" ref={sectionRef} className="mb-12 scroll-mt-24 pt-4">
       {/* Header Bar (Always visible, borderless) */}
       <div className="flex items-center justify-between gap-4 py-3">
         <div className="flex items-center gap-3">
@@ -1235,7 +1235,7 @@ export function TRexGame() {
 
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ember">
-              Arcade Break
+              Arcade Game
             </p>
             {highScore > 0 && (
               <span className="inline-flex items-center gap-1 rounded-full bg-ink-soft/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-mist/80">

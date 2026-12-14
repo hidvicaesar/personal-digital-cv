@@ -177,7 +177,6 @@ export function Hero({ isRevealed = true }: HeroProps) {
         </a>
 
         <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-mist/10 pt-3.5 text-[11px] uppercase tracking-[0.2em] text-mist/45">
-          <span>{profileData.location}</span>
           <span>01 — Home</span>
         </div>
       </div>
