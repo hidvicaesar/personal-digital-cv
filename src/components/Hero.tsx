@@ -105,7 +105,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
               showCursor
               cursorColor="#ff5a1f"
               prefixColor="#ff5a1f"
-              cursorBlinkDuration={0.4}
+              cursorBlinkDuration={0.37}
               cursorCharacter="_"
               prefix="/"
               className="text-lg font-extrabold uppercase tracking-tight sm:text-2xl md:text-[1.85rem]"
