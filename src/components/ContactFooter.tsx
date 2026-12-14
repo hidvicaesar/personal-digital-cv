@@ -1,10 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowUp,
   ArrowUpRight,
-  Check,
-  Copy,
   Github,
   Instagram,
   Linkedin,
@@ -14,40 +10,6 @@ import { profileData } from '../data/cvData';
 import { TRexGame } from './TRexGame';
 
 export function ContactFooter() {
-  const [copied, setCopied] = useState(false);
-  const copyTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profileData.email);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = profileData.email;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-    setCopied(true);
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopied(false);
-      copyTimerRef.current = null;
-    }, 2600);
-  };
-
   const scrollToTop = () => {
     window.history.replaceState(null, '', '#home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -89,26 +51,6 @@ export function ContactFooter() {
       id="contact"
       className="relative z-10 scroll-mt-16 border-t border-mist/10 bg-transparent px-5 pb-12 pt-20 text-mist sm:px-8 sm:pt-28"
     >
-      {/* Copy Toast Notification */}
-      <AnimatePresence>
-        {copied && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.95 }}
-            transition={{ duration: 0.22 }}
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full border border-emerald-400/35 bg-ink-soft px-5 py-3 text-sm font-bold text-paper shadow-[0_18px_45px_rgba(0,0,0,0.75)]"
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-              <Check className="h-3.5 w-3.5" />
-            </span>
-            <span>Email Copied!</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <div className="mx-auto max-w-7xl">
         {/* Eyebrow */}
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-ember">
@@ -133,14 +75,13 @@ export function ContactFooter() {
           </h2>
         </a>
 
-        {/* Clean Intro + Quick Copy Email Strip */}
+        {/* Clean Intro */}
         <div className="relative overflow-hidden py-12 sm:py-16">
           <div className="relative z-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
             <p className="max-w-xl text-base leading-relaxed text-mist/75 sm:text-lg">
               Terhubung melalui berbagai platform untuk kolaborasi proyek,
               diskusi teknis, pertanyaan, atau sekadar menyapa.
             </p>
-
           </div>
 
           {/* 4-Column Minimal Platform Links (Email, Instagram, LinkedIn, GitHub) */}
