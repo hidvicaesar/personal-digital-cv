@@ -105,7 +105,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
               showCursor
               cursorColor="#ff5a1f"
               prefixColor="#ff5a1f"
-              cursorBlinkDuration={0.5}
+              cursorBlinkDuration={0.4}
               cursorCharacter="_"
               prefix="/"
               className="text-lg font-extrabold uppercase tracking-tight sm:text-2xl md:text-[1.85rem]"
@@ -177,7 +177,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
         </a>
 
         <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-mist/10 pt-3.5 text-[11px] uppercase tracking-[0.2em] text-mist/45">
-          <span>Politeknik Negeri Semarang · {profileData.location}</span>
+          <span>{profileData.location}</span>
           <span>01 — Home</span>
         </div>
       </div>

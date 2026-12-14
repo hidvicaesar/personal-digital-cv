@@ -141,33 +141,6 @@ export function ContactFooter() {
               diskusi teknis, pertanyaan, atau sekadar menyapa.
             </p>
 
-            {/* Compact Copy Email Action */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-mist/15 bg-ink-soft px-4 py-2.5 text-sm font-medium text-paper">
-                <Mail className="h-4 w-4 shrink-0 text-ember" />
-                <span className="break-all sm:break-normal">
-                  {profileData.email}
-                </span>
-              </span>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff8a4c] via-ember to-ember-deep px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(255,90,31,0.28)] transition-all hover:brightness-110"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
 
           {/* 4-Column Minimal Platform Links (Email, Instagram, LinkedIn, GitHub) */}

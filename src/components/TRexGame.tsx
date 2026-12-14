@@ -1240,7 +1240,7 @@ export function TRexGame() {
             {highScore > 0 && (
               <span className="inline-flex items-center gap-1 rounded-full bg-ink-soft/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-mist/80">
                 <Trophy className="h-3 w-3 text-ember" />
-                HI {formatScore(highScore)}
+                You {formatScore(highScore)}
               </span>
             )}
           </div>
@@ -1261,7 +1261,7 @@ export function TRexGame() {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-ink-soft/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-mist/80 transition-colors hover:bg-ink-soft hover:text-white"
             >
               <X className="h-3.5 w-3.5 text-ember" />
-              <span>Tutup Game</span>
+              <span>Close Game</span>
             </motion.button>
           )}
         </AnimatePresence>
@@ -1282,7 +1282,7 @@ export function TRexGame() {
               className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-4 pb-6 text-center"
             >
               <p className="text-xs font-medium tracking-wide text-mist/80 sm:text-sm">
-                Butuh jeda sebentar? Geser tombol di bawah untuk mulai bermain.
+
               </p>
 
               <SlideCommit
